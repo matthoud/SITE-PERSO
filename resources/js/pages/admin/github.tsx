@@ -5,7 +5,7 @@ import PageHeader from '@/components/admin/page-header';
 import { StatusLabel } from '@/components/portal/status';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
-import { formatShortDate, formatSince } from '@/lib/format';
+import { formatDate, formatSince } from '@/lib/format';
 
 type Repository = {
     id: number;
@@ -88,7 +88,11 @@ export default function AdminGithub({
                         <dt className="text-xs text-muted-foreground">
                             Jeton (lecture seule)
                         </dt>
-                        <dd className="m-0">
+                        <dd
+                            className={
+                                has_token ? 'm-0' : 'm-0 text-muted-foreground'
+                            }
+                        >
                             {has_token
                                 ? 'Présent dans le .env'
                                 : 'Aucun : 60 requêtes par heure, suffisant pour quelques dizaines de dépôts'}
@@ -190,9 +194,7 @@ export default function AdminGithub({
                                         </td>
                                         <td className="px-4 py-3 font-mono text-xs text-muted-foreground">
                                             {repo.pushed_at
-                                                ? formatShortDate(
-                                                      repo.pushed_at,
-                                                  )
+                                                ? formatDate(repo.pushed_at)
                                                 : '—'}
                                         </td>
                                         <td className="px-4 py-3">
