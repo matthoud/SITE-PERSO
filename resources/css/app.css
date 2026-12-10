@@ -1,0 +1,300 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+/* Polices auto-hébergées (aucun appel à un CDN externe). */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/jetbrains-mono';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Identité « graphite et ambre » : voir docs/02-identite-visuelle.md.
+ * Les noms de variables suivent la convention shadcn/ui pour que les
+ * composants du starter kit en héritent sans modification.
+ */
+@theme {
+    --font-sans:
+        'Inter Variable', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+    --font-display: 'Fraunces Variable', Georgia, ui-serif, serif;
+    --font-mono:
+        'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo,
+        Consolas, monospace;
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-surface-2: var(--surface-2);
+    --color-separator: var(--separator);
+    --color-foreground-soft: var(--foreground-soft);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary-hover: var(--primary-hover);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    /* Statuts (services, projets, publication) : jamais l'ambre. */
+    --color-status-ok: var(--status-ok);
+    --color-status-ok-bg: var(--status-ok-bg);
+    --color-status-warn: var(--status-warn);
+    --color-status-warn-bg: var(--status-warn-bg);
+    --color-status-down: var(--status-down);
+    --color-status-down-bg: var(--status-down-bg);
+    --color-status-info: var(--status-info);
+    --color-status-info-bg: var(--status-info-bg);
+    --color-status-done: var(--status-done);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* Thème clair. */
+:root {
+    color-scheme: light;
+    --background: #f6f4f0;
+    --foreground: #1a1814;
+    --foreground-soft: #3a362f;
+    --surface-2: #eeeae3;
+    --separator: #e6e1d8;
+    --card: #ffffff;
+    --card-foreground: #1a1814;
+    --popover: #ffffff;
+    --popover-foreground: #1a1814;
+    --primary: #b45309;
+    --primary-foreground: #ffffff;
+    --primary-hover: #92400e;
+    --secondary: #eeeae3;
+    --secondary-foreground: #1a1814;
+    --muted: #eeeae3;
+    --muted-foreground: #6b655c;
+    --accent: #eeeae3;
+    --accent-foreground: #1a1814;
+    --destructive: #b83a2f;
+    --destructive-foreground: #b83a2f;
+    --border: #ddd7cc;
+    --input: #ddd7cc;
+    --ring: #b45309;
+    --status-ok: #2f7a46;
+    --status-ok-bg: #e3f1e7;
+    --status-warn: #8a6100;
+    --status-warn-bg: #f7ecd2;
+    --status-down: #b83a2f;
+    --status-down-bg: #f8e1de;
+    --status-info: #45658f;
+    --status-info-bg: #e2e9f2;
+    --status-done: #3a362f;
+    --chart-1: #b45309;
+    --chart-2: #2f7a46;
+    --chart-3: #45658f;
+    --chart-4: #8a6100;
+    --chart-5: #b83a2f;
+    --radius: 0.625rem;
+    --sidebar: #ffffff;
+    --sidebar-foreground: #1a1814;
+    --sidebar-primary: #b45309;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #eeeae3;
+    --sidebar-accent-foreground: #1a1814;
+    --sidebar-border: #ddd7cc;
+    --sidebar-ring: #b45309;
+}
+
+/* Thème sombre (par défaut). */
+.dark {
+    color-scheme: dark;
+    --background: #121212;
+    --foreground: #f2efea;
+    --foreground-soft: #d9d4cc;
+    --surface-2: #242424;
+    --separator: #262626;
+    --card: #1b1b1b;
+    --card-foreground: #f2efea;
+    --popover: #1b1b1b;
+    --popover-foreground: #f2efea;
+    --primary: #f59e0b;
+    --primary-foreground: #1a1206;
+    --primary-hover: #fbbf24;
+    --secondary: #242424;
+    --secondary-foreground: #f2efea;
+    --muted: #242424;
+    --muted-foreground: #a39e96;
+    --accent: #242424;
+    --accent-foreground: #f2efea;
+    --destructive: #e5675b;
+    --destructive-foreground: #e5675b;
+    --border: #2e2e2e;
+    --input: #2e2e2e;
+    --ring: #f59e0b;
+    --status-ok: #7bc48f;
+    --status-ok-bg: #1e2a21;
+    --status-warn: #e9c46a;
+    --status-warn-bg: #33291a;
+    --status-down: #e5675b;
+    --status-down-bg: #2a1517;
+    --status-info: #8fa8c8;
+    --status-info-bg: #262a31;
+    --status-done: #d9d4cc;
+    --chart-1: #f59e0b;
+    --chart-2: #7bc48f;
+    --chart-3: #8fa8c8;
+    --chart-4: #e9c46a;
+    --chart-5: #e5675b;
+    --sidebar: #0e0e0e;
+    --sidebar-foreground: #f2efea;
+    --sidebar-primary: #f59e0b;
+    --sidebar-primary-foreground: #1a1206;
+    --sidebar-accent: #242424;
+    --sidebar-accent-foreground: #f2efea;
+    --sidebar-border: #262626;
+    --sidebar-ring: #f59e0b;
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+
+    h1,
+    h2,
+    h3 {
+        @apply font-display tracking-[-0.015em];
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+/* Texte rédigé en Markdown, rendu par le serveur (component Prose). */
+@layer components {
+    .prose-portal {
+        @apply max-w-[70ch] text-[15px] leading-relaxed text-foreground-soft;
+    }
+    .prose-portal > * + * {
+        @apply mt-4;
+    }
+    .prose-portal > :first-child {
+        @apply mt-0;
+    }
+    .prose-portal h2 {
+        @apply mt-10 font-display text-2xl text-foreground;
+    }
+    .prose-portal h3 {
+        @apply mt-8 font-display text-xl text-foreground;
+    }
+    .prose-portal ul {
+        @apply list-disc space-y-1.5 pl-5 marker:text-primary;
+    }
+    .prose-portal ol {
+        @apply list-decimal space-y-1.5 pl-5;
+    }
+    .prose-portal strong {
+        @apply font-semibold text-foreground;
+    }
+    .prose-portal a {
+        @apply text-primary underline-offset-2 hover:underline;
+    }
+    .prose-portal :not(pre) > code {
+        @apply rounded bg-surface-2 box-decoration-clone px-1.5 py-0.5 font-mono text-[13px] text-foreground;
+    }
+    .prose-portal :is(h2, h3) {
+        @apply scroll-mt-24;
+    }
+    .prose-portal blockquote {
+        @apply rounded-r-lg border-l-2 border-primary bg-surface-2 px-4 py-3 text-foreground-soft;
+    }
+    .prose-portal blockquote > * + * {
+        @apply mt-2;
+    }
+    .prose-portal pre {
+        @apply overflow-x-auto rounded-lg border border-border bg-card p-4 font-mono text-[13px] leading-relaxed;
+    }
+    .prose-portal .code-block {
+        @apply overflow-hidden rounded-lg border border-border bg-card;
+    }
+    .prose-portal .code-block pre {
+        @apply m-0 rounded-none border-0;
+    }
+    .prose-portal .code-block-bar {
+        @apply flex items-center justify-between border-b border-separator px-4 py-1.5 font-mono text-xs text-muted-foreground;
+    }
+    .prose-portal .code-block-bar button {
+        @apply rounded px-2 py-1 text-xs hover:bg-surface-2 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+    }
+    .prose-portal table {
+        @apply w-full border-collapse text-sm;
+    }
+    .prose-portal :is(th, td) {
+        @apply border border-border px-3 py-2 text-left;
+    }
+    .prose-portal th {
+        @apply bg-surface-2 font-medium text-foreground;
+    }
+    .prose-portal li:has(> input[type='checkbox']) {
+        @apply list-none;
+    }
+    .prose-portal input[type='checkbox'] {
+        @apply mr-2 -ml-5 accent-primary;
+    }
+}
+
+/* Coloration Shiki : deux thèmes, choisis selon le mode clair ou sombre. */
+.shiki,
+.shiki span {
+    color: var(--shiki-light);
+    background-color: transparent !important;
+}
+.dark .shiki,
+.dark .shiki span {
+    color: var(--shiki-dark);
+}

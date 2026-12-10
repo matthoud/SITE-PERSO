@@ -1,0 +1,2863 @@
+{
+    "source": "Dépôt BOT-DISCORD : docs/commandes.md (généré depuis le code), README et commits V3.x.0",
+    "bot_version": "3.7.0",
+    "profile": {
+        "description": "Bot Discord communautaire et gaming, pensé pour plusieurs serveurs et pour accueillir de nouveaux modules sans toucher à l'existant : administration, modération, logs, bienvenue, divertissement, niveaux, économie, suggestions, sondages, événements, flux RSS et jeux gratuits."
+    },
+    "modules": [
+        {
+            "key": "administration",
+            "label": "Administration",
+            "description": "Informations, gestion des rôles, des salons, des pseudos et des annonces.",
+            "requires_activation": false,
+            "position": 1
+        },
+        {
+            "key": "moderation",
+            "label": "Modération",
+            "description": "Sanctions, avertissements, historique et sanctions automatiques.",
+            "requires_activation": false,
+            "position": 2
+        },
+        {
+            "key": "logs",
+            "label": "Logs",
+            "description": "Journal des événements du serveur, avec un salon par catégorie.",
+            "requires_activation": false,
+            "position": 3
+        },
+        {
+            "key": "bienvenue",
+            "label": "Bienvenue",
+            "description": "Messages d'arrivée et de départ personnalisés, rôle automatique.",
+            "requires_activation": false,
+            "position": 4
+        },
+        {
+            "key": "divertissement",
+            "label": "Divertissement",
+            "description": "Commandes amusantes : jeux de hasard, memes, blagues et sondages.",
+            "requires_activation": false,
+            "position": 5
+        },
+        {
+            "key": "sondages",
+            "label": "Sondages",
+            "description": "Sondages à boutons, à choix unique ou multiple, avec durée et résultats.",
+            "requires_activation": false,
+            "position": 6
+        },
+        {
+            "key": "utilitaires",
+            "label": "Utilitaires",
+            "description": "Aide, configuration du bot, gestion des modules et des permissions.",
+            "requires_activation": false,
+            "position": 7
+        },
+        {
+            "key": "niveaux",
+            "label": "Niveaux",
+            "description": "Expérience, niveaux, classement et rôles de récompense.",
+            "requires_activation": true,
+            "position": 8
+        },
+        {
+            "key": "economie",
+            "label": "Économie",
+            "description": "Monnaie virtuelle, récompenses, paiements, boutique et inventaire.",
+            "requires_activation": true,
+            "position": 9
+        },
+        {
+            "key": "suggestions",
+            "label": "Suggestions",
+            "description": "Suggestions des membres, votes par boutons et décisions du staff.",
+            "requires_activation": true,
+            "position": 10
+        },
+        {
+            "key": "evenements",
+            "label": "Événements",
+            "description": "Événements avec inscriptions par boutons, rappels automatiques et rappels personnels.",
+            "requires_activation": true,
+            "position": 11
+        },
+        {
+            "key": "gaming",
+            "label": "Gaming",
+            "description": "Annonce les jeux, DLC et accès anticipés gratuits du moment.",
+            "requires_activation": true,
+            "position": 12
+        },
+        {
+            "key": "flux-rss",
+            "label": "Flux RSS",
+            "description": "Publie automatiquement les nouveaux articles de flux RSS et Atom, avec filtres et catégories.",
+            "requires_activation": true,
+            "position": 13
+        },
+        {
+            "key": "securite",
+            "label": "Sécurité",
+            "description": "Incidents de sécurité, alertes au staff et protections automatiques du serveur.",
+            "requires_activation": true,
+            "position": 14
+        }
+    ],
+    "commands": [
+        {
+            "module": "administration",
+            "name": "/announce",
+            "description": "Envoie une annonce sous forme d'embed dans un salon.",
+            "permission": "Réservée aux membres ayant : Gérer le serveur.",
+            "usage": "/announce salon [mention] [couleur]",
+            "options": [
+                {
+                    "name": "salon",
+                    "type": "salon, obligatoire",
+                    "description": "Salon où publier l'annonce"
+                },
+                {
+                    "name": "mention",
+                    "type": "rôle",
+                    "description": "Rôle à mentionner avec l'annonce"
+                },
+                {
+                    "name": "couleur",
+                    "type": "texte",
+                    "description": "Couleur de l'embed — choix : bleu, vert, jaune, rouge, rose"
+                }
+            ],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "administration",
+            "name": "/avatar",
+            "description": "Affiche l'avatar d'un utilisateur.",
+            "permission": "Accessible à tous les membres.",
+            "usage": "/avatar [utilisateur]",
+            "options": [
+                {
+                    "name": "utilisateur",
+                    "type": "membre",
+                    "description": "Utilisateur à afficher (vous par défaut)"
+                }
+            ],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "administration",
+            "name": "/clear",
+            "description": "Supprime un nombre de messages dans ce salon.",
+            "permission": "Réservée aux membres ayant : Gérer les messages.",
+            "usage": "/clear nombre [membre]",
+            "options": [
+                {
+                    "name": "nombre",
+                    "type": "nombre entier, obligatoire, min. 1, max. 100",
+                    "description": "Nombre de messages à supprimer (1 à 100)"
+                },
+                {
+                    "name": "membre",
+                    "type": "membre",
+                    "description": "Ne supprimer que les messages de cet utilisateur"
+                }
+            ],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "administration",
+            "name": "/lock",
+            "description": "Verrouille un salon : les membres ne peuvent plus y écrire.",
+            "permission": "Réservée aux membres ayant : Gérer les salons.",
+            "usage": "/lock [salon] [raison]",
+            "options": [
+                {
+                    "name": "salon",
+                    "type": "salon",
+                    "description": "Salon concerné (salon actuel par défaut)"
+                },
+                {
+                    "name": "raison",
+                    "type": "texte, 300 caractères max.",
+                    "description": "Raison"
+                }
+            ],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "administration",
+            "name": "/nick",
+            "description": "Modifie le pseudonyme d'un membre.",
+            "permission": "Réservée aux membres ayant : Gérer les pseudos.",
+            "usage": "/nick membre [pseudo] [raison]",
+            "options": [
+                {
+                    "name": "membre",
+                    "type": "membre, obligatoire",
+                    "description": "Membre concerné"
+                },
+                {
+                    "name": "pseudo",
+                    "type": "texte, 32 caractères max.",
+                    "description": "Nouveau pseudo (laisser vide pour réinitialiser)"
+                },
+                {
+                    "name": "raison",
+                    "type": "texte, 300 caractères max.",
+                    "description": "Raison"
+                }
+            ],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "administration",
+            "name": "/role",
+            "description": "Gère les rôles des membres.",
+            "permission": "Réservée aux membres ayant : Gérer les rôles.",
+            "usage": null,
+            "options": [],
+            "subcommands": [
+                {
+                    "name": "/role add",
+                    "description": "Ajoute un rôle à un membre.",
+                    "usage": "/role add membre role [raison]",
+                    "options": [
+                        {
+                            "name": "membre",
+                            "type": "membre, obligatoire",
+                            "description": "Membre concerné"
+                        },
+                        {
+                            "name": "role",
+                            "type": "rôle, obligatoire",
+                            "description": "Rôle à ajouter"
+                        },
+                        {
+                            "name": "raison",
+                            "type": "texte, 300 caractères max.",
+                            "description": "Raison"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/role remove",
+                    "description": "Retire un rôle à un membre.",
+                    "usage": "/role remove membre role [raison]",
+                    "options": [
+                        {
+                            "name": "membre",
+                            "type": "membre, obligatoire",
+                            "description": "Membre concerné"
+                        },
+                        {
+                            "name": "role",
+                            "type": "rôle, obligatoire",
+                            "description": "Rôle à retirer"
+                        },
+                        {
+                            "name": "raison",
+                            "type": "texte, 300 caractères max.",
+                            "description": "Raison"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/role info",
+                    "description": "Affiche les informations d'un rôle.",
+                    "usage": "/role info role",
+                    "options": [
+                        {
+                            "name": "role",
+                            "type": "rôle, obligatoire",
+                            "description": "Rôle à afficher"
+                        }
+                    ],
+                    "notes": []
+                }
+            ],
+            "notes": []
+        },
+        {
+            "module": "administration",
+            "name": "/serverinfo",
+            "description": "Affiche les informations du serveur.",
+            "permission": "Accessible à tous les membres.",
+            "usage": "/serverinfo",
+            "options": [],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "administration",
+            "name": "/slowmode",
+            "description": "Configure le mode lent d'un salon.",
+            "permission": "Réservée aux membres ayant : Gérer les salons.",
+            "usage": "/slowmode duree [salon]",
+            "options": [
+                {
+                    "name": "duree",
+                    "type": "texte, obligatoire",
+                    "description": "Délai entre deux messages : 10s, 5m, 1h... ou « off » pour désactiver"
+                },
+                {
+                    "name": "salon",
+                    "type": "salon",
+                    "description": "Salon concerné (salon actuel par défaut)"
+                }
+            ],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "administration",
+            "name": "/unlock",
+            "description": "Déverrouille un salon précédemment verrouillé.",
+            "permission": "Réservée aux membres ayant : Gérer les salons.",
+            "usage": "/unlock [salon] [raison]",
+            "options": [
+                {
+                    "name": "salon",
+                    "type": "salon",
+                    "description": "Salon concerné (salon actuel par défaut)"
+                },
+                {
+                    "name": "raison",
+                    "type": "texte, 300 caractères max.",
+                    "description": "Raison"
+                }
+            ],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "administration",
+            "name": "/userinfo",
+            "description": "Affiche les informations d'un membre.",
+            "permission": "Accessible à tous les membres.",
+            "usage": "/userinfo [membre]",
+            "options": [
+                {
+                    "name": "membre",
+                    "type": "membre",
+                    "description": "Membre à afficher (vous par défaut)"
+                }
+            ],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "moderation",
+            "name": "/ban",
+            "description": "Bannit un utilisateur du serveur.",
+            "permission": "Réservée aux membres ayant : Bannir des membres.",
+            "usage": "/ban utilisateur raison [duree] [supprimer_messages]",
+            "options": [
+                {
+                    "name": "utilisateur",
+                    "type": "membre, obligatoire",
+                    "description": "Utilisateur à bannir (mention ou ID)"
+                },
+                {
+                    "name": "raison",
+                    "type": "texte, obligatoire, 500 caractères max.",
+                    "description": "Raison de l'action (enregistrée dans l'historique)"
+                },
+                {
+                    "name": "duree",
+                    "type": "texte",
+                    "description": "Bannissement temporaire : 12h, 7j, 2sem... (définitif si vide)"
+                },
+                {
+                    "name": "supprimer_messages",
+                    "type": "nombre entier",
+                    "description": "Supprimer l'historique récent des messages de l'utilisateur — choix : Ne rien supprimer, Dernière heure, Dernières 24 heures, 7 derniers jours"
+                }
+            ],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "moderation",
+            "name": "/clearwarnings",
+            "description": "Supprime tous les avertissements actifs d'un membre.",
+            "permission": "Réservée aux membres ayant : Exclure temporairement des membres.",
+            "usage": "/clearwarnings membre raison",
+            "options": [
+                {
+                    "name": "membre",
+                    "type": "membre, obligatoire",
+                    "description": "Membre concerné"
+                },
+                {
+                    "name": "raison",
+                    "type": "texte, obligatoire, 500 caractères max.",
+                    "description": "Raison de l'action (enregistrée dans l'historique)"
+                }
+            ],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "moderation",
+            "name": "/history",
+            "description": "Affiche l'historique de modération d'un membre.",
+            "permission": "Réservée aux membres ayant : Exclure temporairement des membres.",
+            "usage": "/history membre",
+            "options": [
+                {
+                    "name": "membre",
+                    "type": "membre, obligatoire",
+                    "description": "Membre à consulter (mention ou ID)"
+                }
+            ],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "moderation",
+            "name": "/kick",
+            "description": "Expulse un membre du serveur.",
+            "permission": "Réservée aux membres ayant : Expulser des membres.",
+            "usage": "/kick membre raison",
+            "options": [
+                {
+                    "name": "membre",
+                    "type": "membre, obligatoire",
+                    "description": "Membre à expulser"
+                },
+                {
+                    "name": "raison",
+                    "type": "texte, obligatoire, 500 caractères max.",
+                    "description": "Raison de l'action (enregistrée dans l'historique)"
+                }
+            ],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "moderation",
+            "name": "/sanctions",
+            "description": "Configure les sanctions automatiques liées aux avertissements.",
+            "permission": "Réservée aux membres ayant : Gérer le serveur.",
+            "usage": null,
+            "options": [],
+            "subcommands": [
+                {
+                    "name": "/sanctions add",
+                    "description": "Définit la sanction appliquée à un nombre d'avertissements.",
+                    "usage": "/sanctions add seuil action [duree]",
+                    "options": [
+                        {
+                            "name": "seuil",
+                            "type": "nombre entier, obligatoire, min. 1, max. 50",
+                            "description": "Nombre d'avertissements actifs déclenchant la sanction"
+                        },
+                        {
+                            "name": "action",
+                            "type": "texte, obligatoire",
+                            "description": "Sanction à appliquer — choix : Avertissement renforcé, Exclusion temporaire, Expulsion, Bannissement, Intervention du staff"
+                        },
+                        {
+                            "name": "duree",
+                            "type": "texte",
+                            "description": "Durée (obligatoire pour une exclusion, optionnelle pour un bannissement)"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/sanctions remove",
+                    "description": "Supprime la sanction automatique d'un seuil.",
+                    "usage": "/sanctions remove seuil",
+                    "options": [
+                        {
+                            "name": "seuil",
+                            "type": "nombre entier, obligatoire, min. 1",
+                            "description": "Seuil à supprimer"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/sanctions list",
+                    "description": "Affiche les sanctions automatiques et leurs réglages.",
+                    "usage": "/sanctions list",
+                    "options": [],
+                    "notes": []
+                },
+                {
+                    "name": "/sanctions preset",
+                    "description": "Installe l'échelle type : renforcé, exclusion 10 min, exclusion 1 h, staff.",
+                    "usage": "/sanctions preset",
+                    "options": [],
+                    "notes": []
+                },
+                {
+                    "name": "/sanctions validity",
+                    "description": "Durée pendant laquelle un avertissement compte pour les sanctions.",
+                    "usage": "/sanctions validity jours",
+                    "options": [
+                        {
+                            "name": "jours",
+                            "type": "nombre entier, obligatoire, min. 0, max. 3650",
+                            "description": "Nombre de jours (0 = les avertissements n'expirent jamais)"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/sanctions appeals",
+                    "description": "Contestation des sanctions par les membres (bouton en message privé).",
+                    "usage": "/sanctions appeals [salon] [delai] [desactiver]",
+                    "options": [
+                        {
+                            "name": "salon",
+                            "type": "salon",
+                            "description": "Salon du staff recevant les contestations"
+                        },
+                        {
+                            "name": "delai",
+                            "type": "nombre entier, min. 1, max. 365",
+                            "description": "Jours pendant lesquels une sanction peut être contestée (14 par défaut)"
+                        },
+                        {
+                            "name": "desactiver",
+                            "type": "oui / non",
+                            "description": "Ne plus accepter de contestations"
+                        }
+                    ],
+                    "notes": []
+                }
+            ],
+            "notes": []
+        },
+        {
+            "module": "moderation",
+            "name": "/timeout",
+            "description": "Exclut temporairement un membre (il ne peut plus écrire ni parler).",
+            "permission": "Réservée aux membres ayant : Exclure temporairement des membres.",
+            "usage": "/timeout membre duree raison",
+            "options": [
+                {
+                    "name": "membre",
+                    "type": "membre, obligatoire",
+                    "description": "Membre à exclure"
+                },
+                {
+                    "name": "duree",
+                    "type": "texte, obligatoire",
+                    "description": "Durée : 10m, 2h, 1j... (28 jours maximum)"
+                },
+                {
+                    "name": "raison",
+                    "type": "texte, obligatoire, 500 caractères max.",
+                    "description": "Raison de l'action (enregistrée dans l'historique)"
+                }
+            ],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "moderation",
+            "name": "/unban",
+            "description": "Débannit un utilisateur.",
+            "permission": "Réservée aux membres ayant : Bannir des membres.",
+            "usage": "/unban utilisateur raison",
+            "options": [
+                {
+                    "name": "utilisateur",
+                    "type": "membre, obligatoire",
+                    "description": "ID de l'utilisateur à débannir"
+                },
+                {
+                    "name": "raison",
+                    "type": "texte, obligatoire, 500 caractères max.",
+                    "description": "Raison de l'action (enregistrée dans l'historique)"
+                }
+            ],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "moderation",
+            "name": "/untimeout",
+            "description": "Met fin à l'exclusion temporaire d'un membre.",
+            "permission": "Réservée aux membres ayant : Exclure temporairement des membres.",
+            "usage": "/untimeout membre raison",
+            "options": [
+                {
+                    "name": "membre",
+                    "type": "membre, obligatoire",
+                    "description": "Membre concerné"
+                },
+                {
+                    "name": "raison",
+                    "type": "texte, obligatoire, 500 caractères max.",
+                    "description": "Raison de l'action (enregistrée dans l'historique)"
+                }
+            ],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "moderation",
+            "name": "/warn",
+            "description": "Avertit un membre.",
+            "permission": "Réservée aux membres ayant : Exclure temporairement des membres.",
+            "usage": "/warn membre raison",
+            "options": [
+                {
+                    "name": "membre",
+                    "type": "membre, obligatoire",
+                    "description": "Membre à avertir"
+                },
+                {
+                    "name": "raison",
+                    "type": "texte, obligatoire, 500 caractères max.",
+                    "description": "Raison de l'action (enregistrée dans l'historique)"
+                }
+            ],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "moderation",
+            "name": "/warnings",
+            "description": "Affiche les avertissements actifs d'un membre.",
+            "permission": "Réservée aux membres ayant : Exclure temporairement des membres.",
+            "usage": "/warnings membre",
+            "options": [
+                {
+                    "name": "membre",
+                    "type": "membre, obligatoire",
+                    "description": "Membre à consulter"
+                }
+            ],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "logs",
+            "name": "/logs",
+            "description": "Configure les logs du serveur.",
+            "permission": "Réservée aux membres ayant : Gérer le serveur.",
+            "usage": null,
+            "options": [],
+            "subcommands": [
+                {
+                    "name": "/logs setup",
+                    "description": "Ouvre le panneau de configuration des salons de logs.",
+                    "usage": "/logs setup",
+                    "options": [],
+                    "notes": []
+                },
+                {
+                    "name": "/logs test",
+                    "description": "Envoie un message de test dans chaque salon de logs et signale les problèmes.",
+                    "usage": "/logs test",
+                    "options": [],
+                    "notes": []
+                }
+            ],
+            "notes": []
+        },
+        {
+            "module": "bienvenue",
+            "name": "/welcome",
+            "description": "Configure le système de bienvenue.",
+            "permission": "Réservée aux membres ayant : Gérer le serveur.",
+            "usage": null,
+            "options": [],
+            "subcommands": [
+                {
+                    "name": "/welcome setup",
+                    "description": "Ouvre le panneau de configuration de la bienvenue.",
+                    "usage": "/welcome setup",
+                    "options": [],
+                    "notes": []
+                }
+            ],
+            "notes": []
+        },
+        {
+            "module": "divertissement",
+            "name": "/8ball",
+            "description": "Pose une question à la boule magique.",
+            "permission": "Accessible à tous les membres.",
+            "usage": "/8ball question",
+            "options": [
+                {
+                    "name": "question",
+                    "type": "texte, obligatoire, 300 caractères max.",
+                    "description": "Ta question"
+                }
+            ],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "divertissement",
+            "name": "/choose",
+            "description": "Choisit au hasard parmi plusieurs propositions.",
+            "permission": "Accessible à tous les membres.",
+            "usage": "/choose propositions",
+            "options": [
+                {
+                    "name": "propositions",
+                    "type": "texte, obligatoire, 1000 caractères max.",
+                    "description": "Propositions séparées par des virgules : pizza, sushi, burger"
+                }
+            ],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "divertissement",
+            "name": "/coinflip",
+            "description": "Lance une pièce : pile ou face ?",
+            "permission": "Accessible à tous les membres.",
+            "usage": "/coinflip",
+            "options": [],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "divertissement",
+            "name": "/dice",
+            "description": "Lance un ou plusieurs dés.",
+            "permission": "Accessible à tous les membres.",
+            "usage": "/dice [faces] [nombre]",
+            "options": [
+                {
+                    "name": "faces",
+                    "type": "nombre entier, min. 2, max. 1000",
+                    "description": "Nombre de faces (6 par défaut)"
+                },
+                {
+                    "name": "nombre",
+                    "type": "nombre entier, min. 1, max. 10",
+                    "description": "Nombre de dés (1 par défaut)"
+                }
+            ],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "divertissement",
+            "name": "/hug",
+            "description": "Fais un câlin à un membre.",
+            "permission": "Accessible à tous les membres.",
+            "usage": "/hug membre",
+            "options": [
+                {
+                    "name": "membre",
+                    "type": "membre, obligatoire",
+                    "description": "Membre à câliner"
+                }
+            ],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "divertissement",
+            "name": "/joke",
+            "description": "Raconte une blague.",
+            "permission": "Accessible à tous les membres.",
+            "usage": "/joke",
+            "options": [],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "divertissement",
+            "name": "/meme",
+            "description": "Affiche un meme aléatoire.",
+            "permission": "Accessible à tous les membres.",
+            "usage": "/meme",
+            "options": [],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "divertissement",
+            "name": "/ship",
+            "description": "Calcule la compatibilité entre deux membres.",
+            "permission": "Accessible à tous les membres.",
+            "usage": "/ship membre1 [membre2]",
+            "options": [
+                {
+                    "name": "membre1",
+                    "type": "membre, obligatoire",
+                    "description": "Premier membre"
+                },
+                {
+                    "name": "membre2",
+                    "type": "membre",
+                    "description": "Second membre (vous par défaut)"
+                }
+            ],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "divertissement",
+            "name": "/slap",
+            "description": "Gifle un membre (pour rire).",
+            "permission": "Accessible à tous les membres.",
+            "usage": "/slap membre",
+            "options": [
+                {
+                    "name": "membre",
+                    "type": "membre, obligatoire",
+                    "description": "Membre à gifler"
+                }
+            ],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "sondages",
+            "name": "/poll",
+            "description": "Crée un sondage ou affiche ses résultats.",
+            "permission": "Accessible à tous les membres.",
+            "usage": null,
+            "options": [],
+            "subcommands": [
+                {
+                    "name": "/poll create",
+                    "description": "Crée un sondage à boutons dans ce salon.",
+                    "usage": "/poll create question choix1 choix2 [choix3] [choix4] [choix5] [choix6] [choix7] [choix8] [choix9] [choix10] [duree] [multiple] [masquer]",
+                    "options": [
+                        {
+                            "name": "question",
+                            "type": "texte, obligatoire, 250 caractères max.",
+                            "description": "Question du sondage"
+                        },
+                        {
+                            "name": "choix1",
+                            "type": "texte, obligatoire, 80 caractères max.",
+                            "description": "Réponse n°1"
+                        },
+                        {
+                            "name": "choix2",
+                            "type": "texte, obligatoire, 80 caractères max.",
+                            "description": "Réponse n°2"
+                        },
+                        {
+                            "name": "choix3",
+                            "type": "texte, 80 caractères max.",
+                            "description": "Réponse n°3"
+                        },
+                        {
+                            "name": "choix4",
+                            "type": "texte, 80 caractères max.",
+                            "description": "Réponse n°4"
+                        },
+                        {
+                            "name": "choix5",
+                            "type": "texte, 80 caractères max.",
+                            "description": "Réponse n°5"
+                        },
+                        {
+                            "name": "choix6",
+                            "type": "texte, 80 caractères max.",
+                            "description": "Réponse n°6"
+                        },
+                        {
+                            "name": "choix7",
+                            "type": "texte, 80 caractères max.",
+                            "description": "Réponse n°7"
+                        },
+                        {
+                            "name": "choix8",
+                            "type": "texte, 80 caractères max.",
+                            "description": "Réponse n°8"
+                        },
+                        {
+                            "name": "choix9",
+                            "type": "texte, 80 caractères max.",
+                            "description": "Réponse n°9"
+                        },
+                        {
+                            "name": "choix10",
+                            "type": "texte, 80 caractères max.",
+                            "description": "Réponse n°10"
+                        },
+                        {
+                            "name": "duree",
+                            "type": "texte",
+                            "description": "Durée : 30m, 2h, 3j... (24 heures par défaut, 30 jours au plus)"
+                        },
+                        {
+                            "name": "multiple",
+                            "type": "oui / non",
+                            "description": "Autoriser plusieurs réponses par personne"
+                        },
+                        {
+                            "name": "masquer",
+                            "type": "oui / non",
+                            "description": "N'afficher les résultats qu'à la clôture"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/poll results",
+                    "description": "Affiche les résultats d'un sondage du serveur.",
+                    "usage": "/poll results sondage",
+                    "options": [
+                        {
+                            "name": "sondage",
+                            "type": "texte, obligatoire, liste proposée",
+                            "description": "Sondage à consulter"
+                        }
+                    ],
+                    "notes": []
+                }
+            ],
+            "notes": []
+        },
+        {
+            "module": "utilitaires",
+            "name": "/config",
+            "description": "Affiche ou modifie les préférences générales du bot sur ce serveur.",
+            "permission": "Réservée aux membres ayant : Gérer le serveur.",
+            "usage": null,
+            "options": [],
+            "subcommands": [
+                {
+                    "name": "/config view",
+                    "description": "Affiche un résumé de la configuration du serveur.",
+                    "usage": "/config view",
+                    "options": [],
+                    "notes": []
+                },
+                {
+                    "name": "/config dm-sanctions",
+                    "description": "Prévenir ou non les membres sanctionnés par message privé.",
+                    "usage": "/config dm-sanctions actif",
+                    "options": [
+                        {
+                            "name": "actif",
+                            "type": "oui / non, obligatoire",
+                            "description": "Envoyer un message privé"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/config timezone",
+                    "description": "Définit le fuseau horaire utilisé pour les dates saisies sur ce serveur.",
+                    "usage": "/config timezone fuseau",
+                    "options": [
+                        {
+                            "name": "fuseau",
+                            "type": "texte, obligatoire, liste proposée",
+                            "description": "Fuseau horaire, par exemple Europe/Paris"
+                        }
+                    ],
+                    "notes": []
+                }
+            ],
+            "notes": []
+        },
+        {
+            "module": "utilitaires",
+            "name": "/help",
+            "description": "Affiche la liste des modules et de leurs commandes.",
+            "permission": "Accessible à tous les membres.",
+            "usage": "/help",
+            "options": [],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "utilitaires",
+            "name": "/module",
+            "description": "Active ou désactive les modules du bot sur ce serveur.",
+            "permission": "Réservée aux membres ayant : Gérer le serveur.",
+            "usage": null,
+            "options": [],
+            "subcommands": [
+                {
+                    "name": "/module list",
+                    "description": "Affiche l'état de chaque module.",
+                    "usage": "/module list",
+                    "options": [],
+                    "notes": []
+                },
+                {
+                    "name": "/module enable",
+                    "description": "Active un module.",
+                    "usage": "/module enable module",
+                    "options": [
+                        {
+                            "name": "module",
+                            "type": "texte, obligatoire, liste proposée",
+                            "description": "Module à activer"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/module disable",
+                    "description": "Désactive un module.",
+                    "usage": "/module disable module",
+                    "options": [
+                        {
+                            "name": "module",
+                            "type": "texte, obligatoire, liste proposée",
+                            "description": "Module à désactiver"
+                        }
+                    ],
+                    "notes": []
+                }
+            ],
+            "notes": []
+        },
+        {
+            "module": "utilitaires",
+            "name": "/permissions",
+            "description": "Configure les rôles autorisés ou refusés pour chaque commande.",
+            "permission": "Réservée aux membres ayant : Administrateur.",
+            "usage": null,
+            "options": [],
+            "subcommands": [
+                {
+                    "name": "/permissions allow",
+                    "description": "Autorise un rôle à utiliser une commande.",
+                    "usage": "/permissions allow commande role",
+                    "options": [
+                        {
+                            "name": "commande",
+                            "type": "texte, obligatoire, liste proposée",
+                            "description": "Nom de la commande (sans le /)"
+                        },
+                        {
+                            "name": "role",
+                            "type": "rôle, obligatoire",
+                            "description": "Rôle à autoriser"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/permissions deny",
+                    "description": "Interdit à un rôle d'utiliser une commande.",
+                    "usage": "/permissions deny commande role",
+                    "options": [
+                        {
+                            "name": "commande",
+                            "type": "texte, obligatoire, liste proposée",
+                            "description": "Nom de la commande (sans le /)"
+                        },
+                        {
+                            "name": "role",
+                            "type": "rôle, obligatoire",
+                            "description": "Rôle à refuser"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/permissions reset",
+                    "description": "Supprime les règles d'une commande (pour un rôle ou toutes).",
+                    "usage": "/permissions reset commande [role]",
+                    "options": [
+                        {
+                            "name": "commande",
+                            "type": "texte, obligatoire, liste proposée",
+                            "description": "Nom de la commande (sans le /)"
+                        },
+                        {
+                            "name": "role",
+                            "type": "rôle",
+                            "description": "Limiter la suppression à ce rôle"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/permissions list",
+                    "description": "Affiche toutes les règles personnalisées du serveur.",
+                    "usage": "/permissions list",
+                    "options": [],
+                    "notes": []
+                }
+            ],
+            "notes": []
+        },
+        {
+            "module": "utilitaires",
+            "name": "/ping",
+            "description": "Affiche la latence du bot.",
+            "permission": "Accessible à tous les membres.",
+            "usage": "/ping",
+            "options": [],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "utilitaires",
+            "name": "/preferences",
+            "description": "Gère vos préférences personnelles (valables sur tous les serveurs).",
+            "permission": "Accessible à tous les membres.",
+            "usage": null,
+            "options": [],
+            "subcommands": [
+                {
+                    "name": "/preferences mp",
+                    "description": "Accepter ou refuser les messages privés du bot.",
+                    "usage": "/preferences mp actif",
+                    "options": [
+                        {
+                            "name": "actif",
+                            "type": "oui / non, obligatoire",
+                            "description": "Recevoir les messages privés"
+                        }
+                    ],
+                    "notes": []
+                }
+            ],
+            "notes": []
+        },
+        {
+            "module": "niveaux",
+            "name": "/leaderboard",
+            "description": "Affiche le classement des membres par expérience.",
+            "permission": "Accessible à tous les membres.",
+            "usage": "/leaderboard",
+            "options": [],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "niveaux",
+            "name": "/level",
+            "description": "Configure le système de niveaux du serveur.",
+            "permission": "Réservée aux membres ayant : Gérer le serveur.",
+            "usage": null,
+            "options": [],
+            "subcommands": [
+                {
+                    "name": "/level config",
+                    "description": "Ouvre le panneau de configuration des niveaux.",
+                    "usage": "/level config",
+                    "options": [],
+                    "notes": []
+                },
+                {
+                    "name": "/level rewards add",
+                    "description": "Attribue un rôle aux membres qui atteignent un niveau.",
+                    "usage": "/level rewards add niveau role",
+                    "options": [
+                        {
+                            "name": "niveau",
+                            "type": "nombre entier, obligatoire, min. 1, max. 1000",
+                            "description": "Niveau à atteindre"
+                        },
+                        {
+                            "name": "role",
+                            "type": "rôle, obligatoire",
+                            "description": "Rôle à attribuer"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/level rewards remove",
+                    "description": "Supprime la récompense d'un niveau.",
+                    "usage": "/level rewards remove niveau",
+                    "options": [
+                        {
+                            "name": "niveau",
+                            "type": "nombre entier, obligatoire, min. 1, max. 1000",
+                            "description": "Niveau dont la récompense doit être supprimée"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/level rewards list",
+                    "description": "Affiche les récompenses de niveau.",
+                    "usage": "/level rewards list",
+                    "options": [],
+                    "notes": []
+                }
+            ],
+            "notes": []
+        },
+        {
+            "module": "niveaux",
+            "name": "/rank",
+            "description": "Affiche votre niveau et votre progression, ou ceux d'un autre membre.",
+            "permission": "Accessible à tous les membres.",
+            "usage": "/rank [membre]",
+            "options": [
+                {
+                    "name": "membre",
+                    "type": "membre",
+                    "description": "Membre à consulter (vous par défaut)"
+                }
+            ],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "economie",
+            "name": "/balance",
+            "description": "Affiche votre solde, ou celui d'un autre membre.",
+            "permission": "Accessible à tous les membres.",
+            "usage": "/balance [membre]",
+            "options": [
+                {
+                    "name": "membre",
+                    "type": "membre",
+                    "description": "Membre à consulter (vous par défaut)"
+                }
+            ],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "economie",
+            "name": "/buy",
+            "description": "Achète un article de la boutique.",
+            "permission": "Accessible à tous les membres.",
+            "usage": "/buy article",
+            "options": [
+                {
+                    "name": "article",
+                    "type": "texte, obligatoire, liste proposée",
+                    "description": "Article à acheter"
+                }
+            ],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "economie",
+            "name": "/daily",
+            "description": "Réclame votre récompense quotidienne.",
+            "permission": "Accessible à tous les membres.",
+            "usage": "/daily",
+            "options": [],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "economie",
+            "name": "/economy",
+            "description": "Classement et historique de l'économie du serveur.",
+            "permission": "Accessible à tous les membres.",
+            "usage": null,
+            "options": [],
+            "subcommands": [
+                {
+                    "name": "/economy leaderboard",
+                    "description": "Affiche le classement des membres les plus riches.",
+                    "usage": "/economy leaderboard",
+                    "options": [],
+                    "notes": []
+                },
+                {
+                    "name": "/economy history",
+                    "description": "Affiche vos derniers mouvements de monnaie.",
+                    "usage": "/economy history",
+                    "options": [],
+                    "notes": []
+                }
+            ],
+            "notes": []
+        },
+        {
+            "module": "economie",
+            "name": "/economy-admin",
+            "description": "Configure l'économie du serveur et ajuste les soldes.",
+            "permission": "Réservée aux membres ayant : Gérer le serveur.",
+            "usage": null,
+            "options": [],
+            "subcommands": [
+                {
+                    "name": "/economy-admin config",
+                    "description": "Ouvre le panneau de configuration de l'économie.",
+                    "usage": "/economy-admin config",
+                    "options": [],
+                    "notes": []
+                },
+                {
+                    "name": "/economy-admin give",
+                    "description": "Ajoute de la monnaie au portefeuille d'un membre.",
+                    "usage": "/economy-admin give membre montant",
+                    "options": [
+                        {
+                            "name": "membre",
+                            "type": "membre, obligatoire",
+                            "description": "Membre concerné"
+                        },
+                        {
+                            "name": "montant",
+                            "type": "nombre entier, obligatoire, min. 1, max. 100000000",
+                            "description": "Montant"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/economy-admin take",
+                    "description": "Retire de la monnaie du portefeuille d'un membre.",
+                    "usage": "/economy-admin take membre montant",
+                    "options": [
+                        {
+                            "name": "membre",
+                            "type": "membre, obligatoire",
+                            "description": "Membre concerné"
+                        },
+                        {
+                            "name": "montant",
+                            "type": "nombre entier, obligatoire, min. 1, max. 100000000",
+                            "description": "Montant"
+                        }
+                    ],
+                    "notes": []
+                }
+            ],
+            "notes": []
+        },
+        {
+            "module": "economie",
+            "name": "/inventory",
+            "description": "Affiche vos articles, ou ceux d'un autre membre.",
+            "permission": "Accessible à tous les membres.",
+            "usage": "/inventory [membre]",
+            "options": [
+                {
+                    "name": "membre",
+                    "type": "membre",
+                    "description": "Membre à consulter (vous par défaut)"
+                }
+            ],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "economie",
+            "name": "/pay",
+            "description": "Donne une partie de votre monnaie à un autre membre.",
+            "permission": "Accessible à tous les membres.",
+            "usage": "/pay membre montant",
+            "options": [
+                {
+                    "name": "membre",
+                    "type": "membre, obligatoire",
+                    "description": "Membre à payer"
+                },
+                {
+                    "name": "montant",
+                    "type": "nombre entier, obligatoire, min. 1, max. 100000000",
+                    "description": "Montant à donner"
+                }
+            ],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "economie",
+            "name": "/shop",
+            "description": "Affiche les articles de la boutique du serveur.",
+            "permission": "Accessible à tous les membres.",
+            "usage": "/shop",
+            "options": [],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "economie",
+            "name": "/shop-admin",
+            "description": "Gère les articles de la boutique du serveur.",
+            "permission": "Réservée aux membres ayant : Gérer le serveur.",
+            "usage": null,
+            "options": [],
+            "subcommands": [
+                {
+                    "name": "/shop-admin add",
+                    "description": "Ajoute un article à la boutique.",
+                    "usage": "/shop-admin add nom prix [description] [role] [stock] [limite]",
+                    "options": [
+                        {
+                            "name": "nom",
+                            "type": "texte, obligatoire, 50 caractères max.",
+                            "description": "Nom de l'article"
+                        },
+                        {
+                            "name": "prix",
+                            "type": "nombre entier, obligatoire, min. 0, max. 100000000",
+                            "description": "Prix"
+                        },
+                        {
+                            "name": "description",
+                            "type": "texte, 200 caractères max.",
+                            "description": "Description de l'article"
+                        },
+                        {
+                            "name": "role",
+                            "type": "rôle",
+                            "description": "Rôle attribué à l'achat"
+                        },
+                        {
+                            "name": "stock",
+                            "type": "nombre entier, min. 1, max. 1000000",
+                            "description": "Nombre d'exemplaires disponibles (illimité par défaut)"
+                        },
+                        {
+                            "name": "limite",
+                            "type": "nombre entier, min. 1, max. 1000",
+                            "description": "Nombre maximal d'exemplaires par membre (illimité par défaut, 1 pour un rôle)"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/shop-admin edit",
+                    "description": "Modifie un article de la boutique.",
+                    "usage": "/shop-admin edit article [nom] [prix] [description] [stock] [limite] [en-vente]",
+                    "options": [
+                        {
+                            "name": "article",
+                            "type": "texte, obligatoire, liste proposée",
+                            "description": "Article à modifier"
+                        },
+                        {
+                            "name": "nom",
+                            "type": "texte, 50 caractères max.",
+                            "description": "Nouveau nom"
+                        },
+                        {
+                            "name": "prix",
+                            "type": "nombre entier, min. 0, max. 100000000",
+                            "description": "Nouveau prix"
+                        },
+                        {
+                            "name": "description",
+                            "type": "texte, 200 caractères max.",
+                            "description": "Nouvelle description"
+                        },
+                        {
+                            "name": "stock",
+                            "type": "nombre entier, min. -1, max. 1000000",
+                            "description": "Nouveau stock (0 = rupture, -1 = illimité)"
+                        },
+                        {
+                            "name": "limite",
+                            "type": "nombre entier, min. 0, max. 1000",
+                            "description": "Nouvelle limite par membre (0 = illimité)"
+                        },
+                        {
+                            "name": "en-vente",
+                            "type": "oui / non",
+                            "description": "Proposer ou non l'article à la vente"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/shop-admin remove",
+                    "description": "Supprime définitivement un article, y compris des inventaires.",
+                    "usage": "/shop-admin remove article",
+                    "options": [
+                        {
+                            "name": "article",
+                            "type": "texte, obligatoire, liste proposée",
+                            "description": "Article à supprimer"
+                        }
+                    ],
+                    "notes": []
+                }
+            ],
+            "notes": []
+        },
+        {
+            "module": "economie",
+            "name": "/weekly",
+            "description": "Réclame votre récompense hebdomadaire.",
+            "permission": "Accessible à tous les membres.",
+            "usage": "/weekly",
+            "options": [],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "suggestions",
+            "name": "/suggest",
+            "description": "Propose une suggestion pour le serveur.",
+            "permission": "Accessible à tous les membres.",
+            "usage": "/suggest",
+            "options": [],
+            "subcommands": [],
+            "notes": []
+        },
+        {
+            "module": "suggestions",
+            "name": "/suggestions",
+            "description": "Consulte les suggestions du serveur.",
+            "permission": "Accessible à tous les membres.",
+            "usage": null,
+            "options": [],
+            "subcommands": [
+                {
+                    "name": "/suggestions list",
+                    "description": "Affiche l'historique des suggestions, avec leurs votes.",
+                    "usage": "/suggestions list [statut] [membre]",
+                    "options": [
+                        {
+                            "name": "statut",
+                            "type": "texte",
+                            "description": "Ne montrer que les suggestions ayant ce statut — choix : En attente, Acceptée, Refusée"
+                        },
+                        {
+                            "name": "membre",
+                            "type": "membre",
+                            "description": "Ne montrer que les suggestions de ce membre"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/suggestions view",
+                    "description": "Affiche une suggestion à partir de son numéro.",
+                    "usage": "/suggestions view numero",
+                    "options": [
+                        {
+                            "name": "numero",
+                            "type": "nombre entier, obligatoire, min. 1",
+                            "description": "Numéro de la suggestion"
+                        }
+                    ],
+                    "notes": []
+                }
+            ],
+            "notes": []
+        },
+        {
+            "module": "suggestions",
+            "name": "/suggestions-admin",
+            "description": "Configure le système de suggestions du serveur.",
+            "permission": "Réservée aux membres ayant : Gérer le serveur.",
+            "usage": null,
+            "options": [],
+            "subcommands": [
+                {
+                    "name": "/suggestions-admin config",
+                    "description": "Ouvre le panneau de configuration des suggestions.",
+                    "usage": "/suggestions-admin config",
+                    "options": [],
+                    "notes": []
+                }
+            ],
+            "notes": []
+        },
+        {
+            "module": "evenements",
+            "name": "/event",
+            "description": "Consulte les événements du serveur.",
+            "permission": "Accessible à tous les membres.",
+            "usage": null,
+            "options": [],
+            "subcommands": [
+                {
+                    "name": "/event list",
+                    "description": "Affiche les prochains événements du serveur.",
+                    "usage": "/event list",
+                    "options": [],
+                    "notes": []
+                }
+            ],
+            "notes": []
+        },
+        {
+            "module": "evenements",
+            "name": "/event-admin",
+            "description": "Crée, modifie ou supprime les événements du serveur.",
+            "permission": "Réservée aux membres ayant : Gérer les événements.",
+            "usage": null,
+            "options": [],
+            "subcommands": [
+                {
+                    "name": "/event-admin create",
+                    "description": "Crée un événement et publie son annonce.",
+                    "usage": "/event-admin create titre date [description] [salon] [image] [rappel] [places]",
+                    "options": [
+                        {
+                            "name": "titre",
+                            "type": "texte, obligatoire, 100 caractères max.",
+                            "description": "Titre de l'événement"
+                        },
+                        {
+                            "name": "date",
+                            "type": "texte, obligatoire",
+                            "description": "Date et heure : 25/12/2026 18:30, demain 20h, dans 3j... (fuseau du serveur)"
+                        },
+                        {
+                            "name": "description",
+                            "type": "texte, 1500 caractères max.",
+                            "description": "Description (tapez \\n pour un retour à la ligne)"
+                        },
+                        {
+                            "name": "salon",
+                            "type": "salon",
+                            "description": "Salon de l'annonce (salon actuel par défaut)"
+                        },
+                        {
+                            "name": "image",
+                            "type": "texte",
+                            "description": "Adresse https:// d'une image à afficher"
+                        },
+                        {
+                            "name": "rappel",
+                            "type": "nombre entier",
+                            "description": "Rappel automatique avant le début (30 minutes par défaut) — choix : Aucun rappel, 10 minutes avant, 30 minutes avant, 1 heure avant, 1 jour avant"
+                        },
+                        {
+                            "name": "places",
+                            "type": "nombre entier, min. 1, max. 10000",
+                            "description": "Nombre maximal de participants (illimité par défaut)"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/event-admin edit",
+                    "description": "Modifie un événement et met son annonce à jour.",
+                    "usage": "/event-admin edit evenement [titre] [date] [description] [image] [rappel] [places]",
+                    "options": [
+                        {
+                            "name": "evenement",
+                            "type": "texte, obligatoire, liste proposée",
+                            "description": "Événement à modifier"
+                        },
+                        {
+                            "name": "titre",
+                            "type": "texte, 100 caractères max.",
+                            "description": "Nouveau titre"
+                        },
+                        {
+                            "name": "date",
+                            "type": "texte",
+                            "description": "Nouvelle date : 25/12/2026 18:30, demain 20h... (fuseau du serveur)"
+                        },
+                        {
+                            "name": "description",
+                            "type": "texte, 1500 caractères max.",
+                            "description": "Nouvelle description (tapez \\n pour un retour à la ligne)"
+                        },
+                        {
+                            "name": "image",
+                            "type": "texte",
+                            "description": "Nouvelle adresse d'image, ou « aucune » pour la retirer"
+                        },
+                        {
+                            "name": "rappel",
+                            "type": "nombre entier",
+                            "description": "Nouveau rappel automatique — choix : Aucun rappel, 10 minutes avant, 30 minutes avant, 1 heure avant, 1 jour avant"
+                        },
+                        {
+                            "name": "places",
+                            "type": "nombre entier, min. 0, max. 10000",
+                            "description": "Nouveau nombre maximal de participants (0 = illimité)"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/event-admin delete",
+                    "description": "Supprime un événement et son annonce.",
+                    "usage": "/event-admin delete evenement",
+                    "options": [
+                        {
+                            "name": "evenement",
+                            "type": "texte, obligatoire, liste proposée",
+                            "description": "Événement à supprimer"
+                        }
+                    ],
+                    "notes": []
+                }
+            ],
+            "notes": []
+        },
+        {
+            "module": "evenements",
+            "name": "/reminder",
+            "description": "Programme et gère vos rappels personnels.",
+            "permission": "Accessible à tous les membres.",
+            "usage": null,
+            "options": [],
+            "subcommands": [
+                {
+                    "name": "/reminder create",
+                    "description": "Programme un rappel : le bot vous mentionnera ici le moment venu.",
+                    "usage": "/reminder create quand message",
+                    "options": [
+                        {
+                            "name": "quand",
+                            "type": "texte, obligatoire",
+                            "description": "Moment du rappel : dans 2h, demain 9h, 25/12 18:30... (fuseau du serveur)"
+                        },
+                        {
+                            "name": "message",
+                            "type": "texte, obligatoire, 500 caractères max.",
+                            "description": "Ce dont vous voulez vous souvenir"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/reminder list",
+                    "description": "Affiche vos rappels en attente sur ce serveur.",
+                    "usage": "/reminder list",
+                    "options": [],
+                    "notes": []
+                },
+                {
+                    "name": "/reminder delete",
+                    "description": "Supprime un de vos rappels en attente.",
+                    "usage": "/reminder delete rappel",
+                    "options": [
+                        {
+                            "name": "rappel",
+                            "type": "texte, obligatoire, liste proposée",
+                            "description": "Rappel à supprimer"
+                        }
+                    ],
+                    "notes": []
+                }
+            ],
+            "notes": []
+        },
+        {
+            "module": "gaming",
+            "name": "/gaming",
+            "description": "Jeux et contenus gratuits du moment.",
+            "permission": "Accessible à tous les membres.",
+            "usage": null,
+            "options": [],
+            "subcommands": [
+                {
+                    "name": "/gaming free",
+                    "description": "Affiche les offres gratuites actuellement disponibles.",
+                    "usage": "/gaming free [type] [boutique]",
+                    "options": [
+                        {
+                            "name": "type",
+                            "type": "texte",
+                            "description": "Type d'offre — choix : 🎁 Jeu à conserver, 🧩 DLC ou contenu en jeu, 🧪 Accès anticipé ou bêta, 🎉 Offre gratuite"
+                        },
+                        {
+                            "name": "boutique",
+                            "type": "texte",
+                            "description": "Boutique ou plateforme — choix : Epic Games Store, Steam, GOG, itch.io, Sans DRM, PlayStation, Xbox, Switch, Android, iOS, VR, PC"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/gaming sources",
+                    "description": "Affiche les sources des offres et leur état.",
+                    "usage": "/gaming sources",
+                    "options": [],
+                    "notes": []
+                }
+            ],
+            "notes": []
+        },
+        {
+            "module": "gaming",
+            "name": "/gaming-admin",
+            "description": "Configure les annonces de jeux et contenus gratuits.",
+            "permission": "Réservée aux membres ayant : Gérer le serveur.",
+            "usage": null,
+            "options": [],
+            "subcommands": [
+                {
+                    "name": "/gaming-admin setup",
+                    "description": "Choisit les salons des annonces et les active.",
+                    "usage": "/gaming-admin setup salon [salon-extras] [annoncer-actuelles]",
+                    "options": [
+                        {
+                            "name": "salon",
+                            "type": "salon, obligatoire",
+                            "description": "Salon des jeux offerts"
+                        },
+                        {
+                            "name": "salon-extras",
+                            "type": "salon",
+                            "description": "Salon des DLC, bêtas et autres offres (même salon par défaut)"
+                        },
+                        {
+                            "name": "annoncer-actuelles",
+                            "type": "oui / non",
+                            "description": "Publier aussi les offres déjà en cours (10 au plus)"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/gaming-admin config",
+                    "description": "Affiche la configuration des annonces.",
+                    "usage": "/gaming-admin config",
+                    "options": [],
+                    "notes": []
+                },
+                {
+                    "name": "/gaming-admin filters",
+                    "description": "Choisit les types, boutiques et valeur minimale des offres annoncées.",
+                    "usage": "/gaming-admin filters [jeux] [dlc] [beta] [autres] [boutiques] [valeur-min]",
+                    "options": [
+                        {
+                            "name": "jeux",
+                            "type": "oui / non",
+                            "description": "Annoncer : 🎁 Jeu à conserver"
+                        },
+                        {
+                            "name": "dlc",
+                            "type": "oui / non",
+                            "description": "Annoncer : 🧩 DLC ou contenu en jeu"
+                        },
+                        {
+                            "name": "beta",
+                            "type": "oui / non",
+                            "description": "Annoncer : 🧪 Accès anticipé ou bêta"
+                        },
+                        {
+                            "name": "autres",
+                            "type": "oui / non",
+                            "description": "Annoncer : 🎉 Offre gratuite"
+                        },
+                        {
+                            "name": "boutiques",
+                            "type": "texte, 200 caractères max.",
+                            "description": "Liste séparée par des virgules, ou « toutes » (epic, steam, gog, itch, drm-free…)"
+                        },
+                        {
+                            "name": "valeur-min",
+                            "type": "nombre, min. 0, max. 1000",
+                            "description": "Valeur minimale en dollars US selon la source (0 = toutes)"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/gaming-admin mention",
+                    "description": "Mentionne un rôle pour les jeux offerts intéressants (désactivé par défaut).",
+                    "usage": "/gaming-admin mention [role] [valeur-min] [desactiver]",
+                    "options": [
+                        {
+                            "name": "role",
+                            "type": "rôle",
+                            "description": "Rôle à mentionner"
+                        },
+                        {
+                            "name": "valeur-min",
+                            "type": "nombre, min. 0, max. 1000",
+                            "description": "Valeur minimale du jeu en dollars US (0 = tous les jeux)"
+                        },
+                        {
+                            "name": "desactiver",
+                            "type": "oui / non",
+                            "description": "Ne plus mentionner de rôle"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/gaming-admin test",
+                    "description": "Montre une annonce telle qu'elle serait publiée, sans rien publier.",
+                    "usage": "/gaming-admin test",
+                    "options": [],
+                    "notes": []
+                },
+                {
+                    "name": "/gaming-admin pause",
+                    "description": "Suspend les annonces.",
+                    "usage": "/gaming-admin pause",
+                    "options": [],
+                    "notes": []
+                },
+                {
+                    "name": "/gaming-admin resume",
+                    "description": "Reprend les annonces.",
+                    "usage": "/gaming-admin resume",
+                    "options": [],
+                    "notes": []
+                }
+            ],
+            "notes": []
+        },
+        {
+            "module": "flux-rss",
+            "name": "/rss",
+            "description": "Gère les flux RSS et Atom publiés sur le serveur.",
+            "permission": "Réservée aux membres ayant : Gérer le serveur.",
+            "usage": null,
+            "options": [],
+            "subcommands": [
+                {
+                    "name": "/rss add",
+                    "description": "Ajoute un flux RSS ou Atom à publier dans un salon.",
+                    "usage": "/rss add url [salon] [nom] [categorie] [intervalle] [resume] [image] [mention]",
+                    "options": [
+                        {
+                            "name": "url",
+                            "type": "texte, obligatoire, 2000 caractères max.",
+                            "description": "Adresse du flux (ou d'une page qui en annonce un)"
+                        },
+                        {
+                            "name": "salon",
+                            "type": "salon",
+                            "description": "Salon de publication (salon actuel par défaut)"
+                        },
+                        {
+                            "name": "nom",
+                            "type": "texte, 80 caractères max.",
+                            "description": "Nom affiché (titre du flux par défaut)"
+                        },
+                        {
+                            "name": "categorie",
+                            "type": "texte, liste proposée",
+                            "description": "Catégorie, qui détermine la présentation"
+                        },
+                        {
+                            "name": "intervalle",
+                            "type": "nombre entier",
+                            "description": "Intervalle de vérification (30 minutes par défaut) — choix : 10 minutes, 15 minutes, 30 minutes, 1 heure, 2 heures, 6 heures, 12 heures, 24 heures"
+                        },
+                        {
+                            "name": "resume",
+                            "type": "oui / non",
+                            "description": "Afficher le résumé de l'article"
+                        },
+                        {
+                            "name": "image",
+                            "type": "oui / non",
+                            "description": "Afficher l'image de l'article"
+                        },
+                        {
+                            "name": "mention",
+                            "type": "rôle",
+                            "description": "Rôle mentionné à chaque nouvel article"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/rss remove",
+                    "description": "Supprime un flux.",
+                    "usage": "/rss remove flux",
+                    "options": [
+                        {
+                            "name": "flux",
+                            "type": "texte, obligatoire, liste proposée",
+                            "description": "Flux à supprimer"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/rss list",
+                    "description": "Affiche les flux du serveur et leur état.",
+                    "usage": "/rss list",
+                    "options": [],
+                    "notes": []
+                },
+                {
+                    "name": "/rss info",
+                    "description": "Affiche le détail d'un flux.",
+                    "usage": "/rss info flux",
+                    "options": [
+                        {
+                            "name": "flux",
+                            "type": "texte, obligatoire, liste proposée",
+                            "description": "Flux à afficher"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/rss test",
+                    "description": "Teste une adresse ou un flux enregistré, sans rien publier.",
+                    "usage": "/rss test [url] [flux]",
+                    "options": [
+                        {
+                            "name": "url",
+                            "type": "texte, 2000 caractères max.",
+                            "description": "Adresse à tester"
+                        },
+                        {
+                            "name": "flux",
+                            "type": "texte, liste proposée",
+                            "description": "Flux enregistré à tester (avec ses filtres)"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/rss pause",
+                    "description": "Suspend un flux.",
+                    "usage": "/rss pause flux",
+                    "options": [
+                        {
+                            "name": "flux",
+                            "type": "texte, obligatoire, liste proposée",
+                            "description": "Flux à suspendre"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/rss resume",
+                    "description": "Reprend un flux suspendu.",
+                    "usage": "/rss resume flux",
+                    "options": [
+                        {
+                            "name": "flux",
+                            "type": "texte, obligatoire, liste proposée",
+                            "description": "Flux à reprendre"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/rss refresh",
+                    "description": "Vérifie un flux immédiatement.",
+                    "usage": "/rss refresh flux",
+                    "options": [
+                        {
+                            "name": "flux",
+                            "type": "texte, obligatoire, liste proposée",
+                            "description": "Flux à vérifier"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/rss edit",
+                    "description": "Modifie un flux.",
+                    "usage": "/rss edit flux [salon] [nom] [categorie] [intervalle] [resume] [image] [mention] [sans-mention]",
+                    "options": [
+                        {
+                            "name": "flux",
+                            "type": "texte, obligatoire, liste proposée",
+                            "description": "Flux à modifier"
+                        },
+                        {
+                            "name": "salon",
+                            "type": "salon",
+                            "description": "Nouveau salon de publication"
+                        },
+                        {
+                            "name": "nom",
+                            "type": "texte, 80 caractères max.",
+                            "description": "Nouveau nom affiché"
+                        },
+                        {
+                            "name": "categorie",
+                            "type": "texte, liste proposée",
+                            "description": "Catégorie, qui détermine la présentation"
+                        },
+                        {
+                            "name": "intervalle",
+                            "type": "nombre entier",
+                            "description": "Nouvel intervalle de vérification — choix : 10 minutes, 15 minutes, 30 minutes, 1 heure, 2 heures, 6 heures, 12 heures, 24 heures"
+                        },
+                        {
+                            "name": "resume",
+                            "type": "oui / non",
+                            "description": "Afficher le résumé de l'article"
+                        },
+                        {
+                            "name": "image",
+                            "type": "oui / non",
+                            "description": "Afficher l'image de l'article"
+                        },
+                        {
+                            "name": "mention",
+                            "type": "rôle",
+                            "description": "Rôle mentionné à chaque nouvel article"
+                        },
+                        {
+                            "name": "sans-mention",
+                            "type": "oui / non",
+                            "description": "Ne plus mentionner de rôle"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/rss filters",
+                    "description": "Affiche ou modifie les filtres d'un flux (mots séparés par des virgules).",
+                    "usage": "/rss filters flux [inclure] [exclure] [prioritaires] [auteurs] [categories]",
+                    "options": [
+                        {
+                            "name": "flux",
+                            "type": "texte, obligatoire, liste proposée",
+                            "description": "Flux à filtrer"
+                        },
+                        {
+                            "name": "inclure",
+                            "type": "texte, 1000 caractères max.",
+                            "description": "Publier uniquement les articles contenant un de ces mots (« aucun » pour vider)"
+                        },
+                        {
+                            "name": "exclure",
+                            "type": "texte, 1000 caractères max.",
+                            "description": "Ne jamais publier les articles contenant un de ces mots"
+                        },
+                        {
+                            "name": "prioritaires",
+                            "type": "texte, 1000 caractères max.",
+                            "description": "Mots mis en avant (⭐) ; seuls ces articles mentionnent le rôle"
+                        },
+                        {
+                            "name": "auteurs",
+                            "type": "texte, 1000 caractères max.",
+                            "description": "Auteurs à ignorer"
+                        },
+                        {
+                            "name": "categories",
+                            "type": "texte, 1000 caractères max.",
+                            "description": "Publier uniquement ces catégories du site"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/rss config view",
+                    "description": "Affiche les paramètres, limites et catégories.",
+                    "usage": "/rss config view",
+                    "options": [],
+                    "notes": []
+                },
+                {
+                    "name": "/rss config category-add",
+                    "description": "Crée une catégorie personnalisée.",
+                    "usage": "/rss config category-add nom emoji [couleur] [style]",
+                    "options": [
+                        {
+                            "name": "nom",
+                            "type": "texte, obligatoire, 32 caractères max.",
+                            "description": "Nom de la catégorie"
+                        },
+                        {
+                            "name": "emoji",
+                            "type": "texte, obligatoire, 64 caractères max.",
+                            "description": "Emoji de la catégorie (🎲, ou un emoji du serveur)"
+                        },
+                        {
+                            "name": "couleur",
+                            "type": "texte, 7 caractères max.",
+                            "description": "Couleur hexadécimale, par exemple #ff8800"
+                        },
+                        {
+                            "name": "style",
+                            "type": "texte",
+                            "description": "Mise en page des articles — choix : Standard (résumé et grande image), Compact (résumé court et vignette), Grand format (grande image et résumé long), Minimal (titre et lien)"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/rss config category-edit",
+                    "description": "Modifie une catégorie personnalisée.",
+                    "usage": "/rss config category-edit categorie [nom] [emoji] [couleur] [style]",
+                    "options": [
+                        {
+                            "name": "categorie",
+                            "type": "texte, obligatoire, liste proposée",
+                            "description": "Catégorie à modifier"
+                        },
+                        {
+                            "name": "nom",
+                            "type": "texte, 32 caractères max.",
+                            "description": "Nom de la catégorie"
+                        },
+                        {
+                            "name": "emoji",
+                            "type": "texte, 64 caractères max.",
+                            "description": "Emoji de la catégorie (🎲, ou un emoji du serveur)"
+                        },
+                        {
+                            "name": "couleur",
+                            "type": "texte, 7 caractères max.",
+                            "description": "Couleur hexadécimale, par exemple #ff8800"
+                        },
+                        {
+                            "name": "style",
+                            "type": "texte",
+                            "description": "Mise en page des articles — choix : Standard (résumé et grande image), Compact (résumé court et vignette), Grand format (grande image et résumé long), Minimal (titre et lien)"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/rss config category-remove",
+                    "description": "Supprime une catégorie personnalisée.",
+                    "usage": "/rss config category-remove categorie",
+                    "options": [
+                        {
+                            "name": "categorie",
+                            "type": "texte, obligatoire, liste proposée",
+                            "description": "Catégorie à supprimer"
+                        }
+                    ],
+                    "notes": []
+                }
+            ],
+            "notes": []
+        },
+        {
+            "module": "securite",
+            "name": "/quarantine",
+            "description": "Isole un membre le temps de régler un problème.",
+            "permission": "Réservée aux membres ayant : Exclure temporairement des membres.",
+            "usage": null,
+            "options": [],
+            "subcommands": [
+                {
+                    "name": "/quarantine add",
+                    "description": "Met un membre en quarantaine : ses rôles sont mis de côté et il perd l'accès aux salons.",
+                    "usage": "/quarantine add membre raison [duree]",
+                    "options": [
+                        {
+                            "name": "membre",
+                            "type": "membre, obligatoire",
+                            "description": "Membre à isoler"
+                        },
+                        {
+                            "name": "raison",
+                            "type": "texte, obligatoire, 500 caractères max.",
+                            "description": "Raison (visible du staff et du membre)"
+                        },
+                        {
+                            "name": "duree",
+                            "type": "texte",
+                            "description": "Levée automatique : 30m, 12h, 7j… (jusqu'à levée manuelle si vide)"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/quarantine remove",
+                    "description": "Lève la quarantaine d'un membre et lui rend ses rôles.",
+                    "usage": "/quarantine remove membre [raison]",
+                    "options": [
+                        {
+                            "name": "membre",
+                            "type": "membre, obligatoire",
+                            "description": "Membre concerné"
+                        },
+                        {
+                            "name": "raison",
+                            "type": "texte, 500 caractères max.",
+                            "description": "Raison de la levée"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/quarantine list",
+                    "description": "Affiche les membres actuellement en quarantaine.",
+                    "usage": "/quarantine list",
+                    "options": [],
+                    "notes": []
+                },
+                {
+                    "name": "/quarantine info",
+                    "description": "Affiche la quarantaine en cours et l'historique d'un membre.",
+                    "usage": "/quarantine info membre",
+                    "options": [
+                        {
+                            "name": "membre",
+                            "type": "membre, obligatoire",
+                            "description": "Membre concerné"
+                        }
+                    ],
+                    "notes": []
+                }
+            ],
+            "notes": []
+        },
+        {
+            "module": "securite",
+            "name": "/security",
+            "description": "Consulte la sécurité du serveur et ses incidents.",
+            "permission": "Réservée aux membres ayant : Exclure temporairement des membres.",
+            "usage": null,
+            "options": [],
+            "subcommands": [
+                {
+                    "name": "/security status",
+                    "description": "Résumé de la sécurité du serveur.",
+                    "usage": "/security status",
+                    "options": [],
+                    "notes": []
+                },
+                {
+                    "name": "/security incidents",
+                    "description": "Liste les incidents de sécurité, du plus récent au plus ancien.",
+                    "usage": "/security incidents [gravite] [membre] [periode] [statut] [type] [regle]",
+                    "options": [
+                        {
+                            "name": "gravite",
+                            "type": "texte",
+                            "description": "Gravité minimale — choix : Information, Avertissement, Incident important, Incident critique"
+                        },
+                        {
+                            "name": "membre",
+                            "type": "membre",
+                            "description": "Membre concerné"
+                        },
+                        {
+                            "name": "periode",
+                            "type": "texte",
+                            "description": "Période — choix : Dernières 24 heures, 7 derniers jours, 30 derniers jours"
+                        },
+                        {
+                            "name": "statut",
+                            "type": "texte",
+                            "description": "Statut de traitement — choix : 🔴 À traiter, ✅ Traité, ⚪ Fausse alerte"
+                        },
+                        {
+                            "name": "type",
+                            "type": "texte",
+                            "description": "Type d'incident — choix : Raid, Spam, Lien dangereux, Mentions abusives, Contournement des règles, Compte récent, Vérification, Quarantaine, Sanction automatique, Comportement suspect, Contenu interdit, Autre"
+                        },
+                        {
+                            "name": "regle",
+                            "type": "texte, 100 caractères max.",
+                            "description": "Texte de la règle déclenchée, par exemple « Phishing »"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/security incident",
+                    "description": "Affiche le détail d'un incident et permet de le traiter.",
+                    "usage": "/security incident numero",
+                    "options": [
+                        {
+                            "name": "numero",
+                            "type": "nombre entier, obligatoire, min. 1",
+                            "description": "Numéro de l'incident"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/security raid-start",
+                    "description": "Passe le serveur à un niveau de sécurité élevé (actions anti-raid configurées).",
+                    "usage": "/security raid-start niveau",
+                    "options": [
+                        {
+                            "name": "niveau",
+                            "type": "texte, obligatoire",
+                            "description": "Niveau à appliquer — choix : 🟡 Vigilance, 🟠 Alerte, 🔴 Verrouillage"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/security raid-end",
+                    "description": "Revient au niveau normal et restaure les salons verrouillés.",
+                    "usage": "/security raid-end [lever-quarantaines]",
+                    "options": [
+                        {
+                            "name": "lever-quarantaines",
+                            "type": "oui / non",
+                            "description": "Lever aussi les quarantaines posées par l'anti-raid (non par défaut)"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/security verifications",
+                    "description": "Journal des vérifications de membres : en attente, validées, arrivées à échéance.",
+                    "usage": "/security verifications [statut]",
+                    "options": [
+                        {
+                            "name": "statut",
+                            "type": "texte",
+                            "description": "Statut — choix : En attente, Validées, Arrivées à échéance"
+                        }
+                    ],
+                    "notes": []
+                }
+            ],
+            "notes": []
+        },
+        {
+            "module": "securite",
+            "name": "/security-admin",
+            "description": "Configure la sécurité du serveur.",
+            "permission": "Réservée aux membres ayant : Gérer le serveur.",
+            "usage": null,
+            "options": [],
+            "subcommands": [
+                {
+                    "name": "/security-admin config",
+                    "description": "Affiche la configuration de la sécurité.",
+                    "usage": "/security-admin config",
+                    "options": [],
+                    "notes": []
+                },
+                {
+                    "name": "/security-admin alerts",
+                    "description": "Choisit le salon et la gravité minimale des alertes au staff.",
+                    "usage": "/security-admin alerts [salon] [gravite] [desactiver] [role] [role-gravite] [sans-role] [resume-heure] [sans-resume]",
+                    "options": [
+                        {
+                            "name": "salon",
+                            "type": "salon",
+                            "description": "Salon des alertes (réservé au staff)"
+                        },
+                        {
+                            "name": "gravite",
+                            "type": "texte",
+                            "description": "Gravité minimale publiée — choix : Information, Avertissement, Incident important, Incident critique"
+                        },
+                        {
+                            "name": "desactiver",
+                            "type": "oui / non",
+                            "description": "Ne plus publier aucune alerte"
+                        },
+                        {
+                            "name": "role",
+                            "type": "rôle",
+                            "description": "Rôle du staff mentionné dans les alertes graves"
+                        },
+                        {
+                            "name": "role-gravite",
+                            "type": "texte",
+                            "description": "Gravité minimale pour mentionner le rôle (Incident important par défaut) — choix : Information, Avertissement, Incident important, Incident critique"
+                        },
+                        {
+                            "name": "sans-role",
+                            "type": "oui / non",
+                            "description": "Ne plus mentionner de rôle"
+                        },
+                        {
+                            "name": "resume-heure",
+                            "type": "nombre entier, min. 0, max. 23",
+                            "description": "Heure du résumé quotidien des incidents (0 à 23, fuseau du serveur)"
+                        },
+                        {
+                            "name": "sans-resume",
+                            "type": "oui / non",
+                            "description": "Ne plus publier de résumé quotidien"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/security-admin exempt-add",
+                    "description": "Exempte un rôle, un membre ou un salon des protections.",
+                    "usage": "/security-admin exempt-add [role] [membre] [salon]",
+                    "options": [
+                        {
+                            "name": "role",
+                            "type": "rôle",
+                            "description": "Rôle"
+                        },
+                        {
+                            "name": "membre",
+                            "type": "membre",
+                            "description": "Membre"
+                        },
+                        {
+                            "name": "salon",
+                            "type": "salon",
+                            "description": "Salon (ses fils compris)"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/security-admin exempt-remove",
+                    "description": "Retire une exemption.",
+                    "usage": "/security-admin exempt-remove [role] [membre] [salon]",
+                    "options": [
+                        {
+                            "name": "role",
+                            "type": "rôle",
+                            "description": "Rôle"
+                        },
+                        {
+                            "name": "membre",
+                            "type": "membre",
+                            "description": "Membre"
+                        },
+                        {
+                            "name": "salon",
+                            "type": "salon",
+                            "description": "Salon (ses fils compris)"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/security-admin test-alert",
+                    "description": "Publie une alerte d'essai pour vérifier le salon (rien n'est enregistré).",
+                    "usage": "/security-admin test-alert",
+                    "options": [],
+                    "notes": []
+                },
+                {
+                    "name": "/security-admin quarantine-setup",
+                    "description": "Prépare la quarantaine : rôle, interdiction d'accès aux salons, salon de contact.",
+                    "usage": "/security-admin quarantine-setup [role] [salon]",
+                    "options": [
+                        {
+                            "name": "role",
+                            "type": "rôle",
+                            "description": "Rôle de quarantaine existant (créé automatiquement si vide)"
+                        },
+                        {
+                            "name": "salon",
+                            "type": "salon",
+                            "description": "Salon où les membres en quarantaine peuvent écrire au staff (facultatif)"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/security-admin antiraid",
+                    "description": "Règle la détection des raids et les actions automatiques (rien n'agit par défaut).",
+                    "usage": "/security-admin antiraid [actif] [seuil] [fenetre] [comptes-recents] [quarantaine-arrivants] [mode-lent] [verrouiller] [fin-auto]",
+                    "options": [
+                        {
+                            "name": "actif",
+                            "type": "oui / non",
+                            "description": "Activer la détection des raids"
+                        },
+                        {
+                            "name": "seuil",
+                            "type": "nombre entier, min. 2, max. 500",
+                            "description": "Arrivées déclenchant l'alerte (le double : verrouillage)"
+                        },
+                        {
+                            "name": "fenetre",
+                            "type": "nombre entier, min. 5, max. 3600",
+                            "description": "Fenêtre d'observation, en secondes"
+                        },
+                        {
+                            "name": "comptes-recents",
+                            "type": "nombre entier, min. 0, max. 500",
+                            "description": "Arrivées de comptes récents déclenchant l'alerte (0 : critère ignoré)"
+                        },
+                        {
+                            "name": "quarantaine-arrivants",
+                            "type": "oui / non",
+                            "description": "Mettre en quarantaine les arrivants pendant une alerte"
+                        },
+                        {
+                            "name": "mode-lent",
+                            "type": "nombre entier, min. 0, max. 21600",
+                            "description": "Mode lent des salons protégés pendant un verrouillage, en secondes (0 : aucun)"
+                        },
+                        {
+                            "name": "verrouiller",
+                            "type": "oui / non",
+                            "description": "Bloquer l'écriture dans les salons protégés pendant un verrouillage"
+                        },
+                        {
+                            "name": "fin-auto",
+                            "type": "nombre entier, min. 0, max. 1440",
+                            "description": "Retour à la normale après ce calme, en minutes (0 : fin manuelle)"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/security-admin raid-channel-add",
+                    "description": "Ajoute un salon protégé (mode lent et verrouillage pendant un raid).",
+                    "usage": "/security-admin raid-channel-add salon",
+                    "options": [
+                        {
+                            "name": "salon",
+                            "type": "salon, obligatoire",
+                            "description": "Salon"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/security-admin raid-channel-remove",
+                    "description": "Retire un salon protégé.",
+                    "usage": "/security-admin raid-channel-remove salon",
+                    "options": [
+                        {
+                            "name": "salon",
+                            "type": "salon, obligatoire",
+                            "description": "Salon"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/security-admin new-accounts",
+                    "description": "Règle le traitement des comptes Discord récents (jamais de bannissement).",
+                    "usage": "/security-admin new-accounts [age-min] [alerte] [quarantaine]",
+                    "options": [
+                        {
+                            "name": "age-min",
+                            "type": "nombre entier, min. 0, max. 365",
+                            "description": "Âge en jours en dessous duquel un compte est récent (0 : désactivé)"
+                        },
+                        {
+                            "name": "alerte",
+                            "type": "texte",
+                            "description": "Signaler au staff — choix : À partir du risque faible, À partir du risque moyen, À partir du risque élevé, Jamais"
+                        },
+                        {
+                            "name": "quarantaine",
+                            "type": "texte",
+                            "description": "Mettre en quarantaine — choix : À partir du risque faible, À partir du risque moyen, À partir du risque élevé, Jamais"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/security-admin verification-setup",
+                    "description": "Publie le message de vérification et active la vérification des nouveaux membres.",
+                    "usage": "/security-admin verification-setup salon role-verifie [role-non-verifie] [delai] [exclure] [membres-actuels] [message]",
+                    "options": [
+                        {
+                            "name": "salon",
+                            "type": "salon, obligatoire",
+                            "description": "Salon du message de vérification"
+                        },
+                        {
+                            "name": "role-verifie",
+                            "type": "rôle, obligatoire",
+                            "description": "Rôle donné après la vérification"
+                        },
+                        {
+                            "name": "role-non-verifie",
+                            "type": "rôle",
+                            "description": "Rôle porté en attendant la vérification (facultatif)"
+                        },
+                        {
+                            "name": "delai",
+                            "type": "nombre entier, min. 0, max. 43200",
+                            "description": "Délai pour se vérifier, en minutes (0 : aucun)"
+                        },
+                        {
+                            "name": "exclure",
+                            "type": "oui / non",
+                            "description": "À l'échéance, exclure le membre au lieu de seulement prévenir le staff"
+                        },
+                        {
+                            "name": "membres-actuels",
+                            "type": "oui / non",
+                            "description": "Donner le rôle vérifié aux membres déjà présents (recommandé à la 1re activation)"
+                        },
+                        {
+                            "name": "message",
+                            "type": "texte, 1500 caractères max.",
+                            "description": "Texte du message (\\n pour un retour à la ligne)"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/security-admin verification-disable",
+                    "description": "Désactive la vérification et retire son message.",
+                    "usage": "/security-admin verification-disable",
+                    "options": [],
+                    "notes": []
+                },
+                {
+                    "name": "/security-admin rule",
+                    "description": "Active et règle une protection : spam, liens, mentions, mots, fichiers.",
+                    "usage": "/security-admin rule regle [actif] [action] [seuil] [fenetre] [duree] [role-exempte] [salon-ignore]",
+                    "options": [
+                        {
+                            "name": "regle",
+                            "type": "texte, obligatoire",
+                            "description": "Règle — choix : Phishing (imitation de sites connus), Fichiers interdits, Domaines interdits, Invitations Discord, Mots interdits, Mentions abusives, Messages trop rapides, Messages identiques répétés, Spam de liens, Spam d'emojis, Flood"
+                        },
+                        {
+                            "name": "actif",
+                            "type": "oui / non",
+                            "description": "Activer la règle"
+                        },
+                        {
+                            "name": "action",
+                            "type": "texte",
+                            "description": "Réaction (supprimer le message par défaut) — choix : Observer (incident seulement), Supprimer le message, Supprimer et avertir, Supprimer et exclure temporairement, Supprimer et mettre en quarantaine"
+                        },
+                        {
+                            "name": "seuil",
+                            "type": "nombre entier, min. 1, max. 1000",
+                            "description": "Seuil de déclenchement"
+                        },
+                        {
+                            "name": "fenetre",
+                            "type": "nombre entier, min. 1, max. 3600",
+                            "description": "Fenêtre d'observation, en secondes"
+                        },
+                        {
+                            "name": "duree",
+                            "type": "nombre entier, min. 1, max. 40320",
+                            "description": "Durée de l'exclusion temporaire ou de la quarantaine, en minutes"
+                        },
+                        {
+                            "name": "role-exempte",
+                            "type": "rôle",
+                            "description": "Ajoute ou retire un rôle exempté de cette règle"
+                        },
+                        {
+                            "name": "salon-ignore",
+                            "type": "salon",
+                            "description": "Ajoute ou retire un salon ignoré par cette règle"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/security-admin rules",
+                    "description": "Affiche les règles anti-spam, anti-lien et anti-mentions.",
+                    "usage": "/security-admin rules",
+                    "options": [],
+                    "notes": []
+                },
+                {
+                    "name": "/security-admin whitelist",
+                    "description": "Domaines toujours autorisés par les règles de liens.",
+                    "usage": "/security-admin whitelist action [domaine]",
+                    "options": [
+                        {
+                            "name": "action",
+                            "type": "texte, obligatoire",
+                            "description": "Action — choix : Ajouter, Retirer, Afficher"
+                        },
+                        {
+                            "name": "domaine",
+                            "type": "texte, 253 caractères max.",
+                            "description": "Domaine, par exemple exemple.fr"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/security-admin blacklist",
+                    "description": "Domaines interdits (sous-domaines compris).",
+                    "usage": "/security-admin blacklist action [domaine]",
+                    "options": [
+                        {
+                            "name": "action",
+                            "type": "texte, obligatoire",
+                            "description": "Action — choix : Ajouter, Retirer, Afficher"
+                        },
+                        {
+                            "name": "domaine",
+                            "type": "texte, 253 caractères max.",
+                            "description": "Domaine, par exemple exemple.fr"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/security-admin words",
+                    "description": "Mots et expressions interdits (règle « Mots interdits »).",
+                    "usage": "/security-admin words action [terme] [partiel]",
+                    "options": [
+                        {
+                            "name": "action",
+                            "type": "texte, obligatoire",
+                            "description": "Action — choix : Ajouter, Retirer, Afficher"
+                        },
+                        {
+                            "name": "terme",
+                            "type": "texte, 100 caractères max.",
+                            "description": "Mot ou expression (accents et majuscules ignorés)"
+                        },
+                        {
+                            "name": "partiel",
+                            "type": "oui / non",
+                            "description": "Chercher aussi à l'intérieur des mots (non par défaut : mots entiers)"
+                        }
+                    ],
+                    "notes": []
+                },
+                {
+                    "name": "/security-admin extensions",
+                    "description": "Extensions de fichiers interdites (règle « Fichiers interdits »).",
+                    "usage": "/security-admin extensions action [extension]",
+                    "options": [
+                        {
+                            "name": "action",
+                            "type": "texte, obligatoire",
+                            "description": "Action — choix : Ajouter, Retirer, Afficher, Rétablir la liste par défaut"
+                        },
+                        {
+                            "name": "extension",
+                            "type": "texte, 12 caractères max.",
+                            "description": "Extension, par exemple exe"
+                        }
+                    ],
+                    "notes": []
+                }
+            ],
+            "notes": []
+        }
+    ],
+    "releases": [
+        {
+            "version": "3.0.0",
+            "title": "Socle de sécurité (incidents, alertes au staff, exemptions)",
+            "released_at": "2026-11-18T14:37:08+01:00"
+        },
+        {
+            "version": "3.1.0",
+            "title": "Quarantaine (rôles mis de côté et rendus, levée automatique)",
+            "released_at": "2026-11-18T15:04:46+01:00"
+        },
+        {
+            "version": "3.2.0",
+            "title": "Anti-raid (niveaux, verrouillage restauré, quarantaine des arrivants) et comptes récents",
+            "released_at": "2026-12-09T15:51:31+01:00"
+        },
+        {
+            "version": "3.3.0",
+            "title": "Vérification des membres (bouton, rôles, délai, exclusion facultative)",
+            "released_at": "2026-12-09T16:06:21+01:00"
+        },
+        {
+            "version": "3.4.0",
+            "title": "Anti-spam, anti-lien/anti-phishing et anti-mentions",
+            "released_at": "2026-12-09T16:19:35+01:00"
+        },
+        {
+            "version": "3.5.0",
+            "title": "Mots et expressions interdits, fichiers interdits, messages modifiés",
+            "released_at": "2026-12-09T18:26:01+01:00"
+        },
+        {
+            "version": "3.6.0",
+            "title": "Sanctions progressives, validité des avertissements et contestations",
+            "released_at": "2026-12-09T18:39:40+01:00"
+        },
+        {
+            "version": "3.7.0",
+            "title": "Mention du staff, résumé quotidien et filtres des incidents",
+            "released_at": "2026-12-09T19:27:18+01:00"
+        }
+    ]
+}

@@ -1,0 +1,456 @@
+{
+    "source": "https://matteohoudin.wixsite.com/mhoudin (lu le 2026-12-10)",
+    "notes": "Textes repris du Wix, orthographe corrigée sans changer le sens. Dates corrigées : stage et mission Broker'Info en 2023, fin de la mission « Mise en réseau d'une salle » en 2023. Le téléphone et l'e-mail du Wix ne sont pas repris.",
+    "profile": {
+        "full_name": "Mattéo Houdin",
+        "presentation": "Après un BAC PRO Systèmes Numériques, j'ai poursuivi ma formation en informatique avec un BTS SIO option SISR au lycée Albert Londres de Cusset (2022-2024), avec un stage au Pôle universitaire de Vichy et un apprentissage à la mairie de Commentry, puis une licence à HESIAS Clermont-Ferrand (2024-2025).\n\nJ'avais choisi le lycée Albert Londres pour sa proximité, après la présentation du BTS par un professeur venu dans mon lycée et une visite de l'établissement."
+    },
+    "institutions": [
+        {
+            "key": "hesias",
+            "name": "HESIAS",
+            "city": "Clermont-Ferrand"
+        },
+        {
+            "key": "albert-londres",
+            "name": "Lycée Albert Londres",
+            "city": "Cusset"
+        }
+    ],
+    "educations": [
+        {
+            "key": "licence",
+            "institution": "hesias",
+            "type": "diploma",
+            "title": "Licence",
+            "speciality": null,
+            "start": "2024-09-01",
+            "end": "2025-06-30",
+            "period_label": "2024-2025"
+        },
+        {
+            "key": "bts",
+            "institution": "albert-londres",
+            "type": "diploma",
+            "title": "BTS SIO",
+            "speciality": "Option SISR (Solutions d'infrastructure, systèmes et réseaux)",
+            "start": "2022-09-01",
+            "end": "2024-06-30",
+            "period_label": "2022-2024"
+        },
+        {
+            "key": "bac",
+            "institution": null,
+            "type": "diploma",
+            "title": "BAC PRO Systèmes Numériques",
+            "speciality": null,
+            "start": null,
+            "end": null,
+            "period_label": null
+        }
+    ],
+    "organizations": [
+        {
+            "slug": "pole-universitaire-de-vichy",
+            "name": "Pôle universitaire de Vichy",
+            "city": "Vichy",
+            "description": "Le service informatique est constitué d'un responsable informatique et d'un technicien, qui travaillent également avec les techniciens audiovisuels, l'IUT d'Allier et le Cavilam."
+        },
+        {
+            "slug": "mairie-de-commentry",
+            "name": "Mairie de Commentry",
+            "city": "Commentry",
+            "description": "Le service informatique est constitué d'une seule personne, chargée du réseau et des équipements de la mairie, de la commune de Commentry et des alentours."
+        }
+    ],
+    "experiences": [
+        {
+            "slug": "mairie-de-commentry",
+            "organization": "mairie-de-commentry",
+            "type": "apprenticeship",
+            "role": "Apprenti",
+            "department": "Service informatique",
+            "start": null,
+            "end": null,
+            "period_label": "2023-2024"
+        },
+        {
+            "slug": "pole-universitaire-de-vichy",
+            "organization": "pole-universitaire-de-vichy",
+            "type": "internship",
+            "role": "Stagiaire",
+            "department": "Service informatique",
+            "start": "2023-05-25",
+            "end": "2023-06-23",
+            "period_label": null
+        }
+    ],
+    "missions": [
+        {
+            "slug": "recherches-metiers-cv-entretien",
+            "context": "training",
+            "category": "Semestre 1",
+            "experience": null,
+            "title": "Recherches métiers, CV, mail de motivation et entretien",
+            "start": "2022-09-07",
+            "end": "2022-10-21",
+            "context_text": "Cette mission avait pour but de nous présenter les métiers liés à nos filières, de préparer notre premier CV si nous n'en avions pas encore, et de passer un premier entretien d'entraînement avec notre enseignant.",
+            "objectives": "Cette mission avait pour but de nous préparer à la recherche de stage, en réalisant un CV et un mail de motivation corrigés et validés par notre enseignant, puis de nous préparer à un entretien. Elle servait également à nous informer sur les métiers accessibles après notre BTS.",
+            "work_done": "- Diaporama de présentation\n- CV\n- Mail de motivation\n- Entraînement à un entretien",
+            "review": "C'était un travail à effectuer seul. Dans un premier temps, nous avons recherché les métiers liés à notre secteur d'activité : je ne pensais pas qu'autant de métiers nous seraient accessibles à la sortie du BTS.\n\nEnsuite, nous avons réalisé un CV et un mail de motivation en vue des stages à effectuer en fin de première année et en deuxième année.\n\nPour finir, nous avons fait un entraînement à l'entretien avec notre enseignant, pour nous préparer aux vrais entretiens des futurs stages ou alternances.\n\nCe travail a été une première expérience de création de CV et de mail de motivation : il m'a appris à faire attention aux fautes d'orthographe et à prendre le temps de me relire. Il m'a aussi donné une première expérience d'entretien. La recherche des métiers a été très enrichissante, car j'ai découvert de nombreux métiers accessibles et les possibilités de poursuite d'études.",
+            "competencies": ["Organiser son développement professionnel"],
+            "technologies": []
+        },
+        {
+            "slug": "appel-d-offres-pc",
+            "context": "training",
+            "category": "Semestre 1",
+            "experience": null,
+            "title": "Appel d'offres : PC fixes et portables",
+            "start": "2022-11-09",
+            "end": "2022-11-30",
+            "context_text": "Répondre à l'appel d'offres du lycée Albert Londres en faisant partie, fictivement, de l'entreprise IT Partner. Le but était de produire un devis, une documentation technique et une lettre d'accompagnement.",
+            "objectives": "Cette mission avait pour but de réaliser deux configurations d'équipements pour des salles informatiques et une configuration d'équipement portable. Elle a été effectuée en binôme, avec une date limite à respecter. Chaque configuration avait un cahier des charges, et un oral de présentation a eu lieu à la fin du travail.",
+            "work_done": "- Un devis (format tableur)\n- Une documentation technique\n- Une lettre d'accompagnement",
+            "review": "Ce travail en binôme s'est déroulé en deux parties :\n\n- la recherche des composants informatiques ;\n- la création du devis des configurations.\n\nLa répartition du travail était très correcte, ce qui nous a permis de ne pas perdre de temps et d'avancer rapidement. Quelques désaccords sont survenus pendant la recherche des composants, sur la marque à utiliser, mais ils n'ont eu aucune influence sur les productions finales : au contraire, ils nous ont permis de confronter nos idées.\n\nCe travail a été très enrichissant pour le travail d'équipe et pour la configuration des équipements informatiques. J'avais déjà effectué ce type de travail en stage, ce qui m'a donné une expérience suffisante pour ce projet.",
+            "competencies": [
+                "Gérer le patrimoine informatique",
+                "Répondre aux incidents et aux demandes d'assistance et d'évolution"
+            ],
+            "technologies": []
+        },
+        {
+            "slug": "mise-en-reseau-salle",
+            "context": "training",
+            "category": "Semestre 1",
+            "experience": null,
+            "title": "Mise en réseau d'une salle",
+            "start": "2022-12-07",
+            "end": "2023-01-07",
+            "context_text": "Câbler une salle en réalisant son schéma, avec l'emplacement du mobilier (zones de travail, postes informatiques) et des prises réseau, ainsi que le chemin des câbles jusqu'à la salle des serveurs.",
+            "objectives": "Cette mission avait pour but de réaliser le plan réseau d'une future salle de cours d'informatique, ainsi que le devis. Le devis devait respecter deux contraintes :\n\n- 15 PC minimum dans la salle ;\n- des câbles d'au moins 1 Gbit/s.\n\nL'objectif était donc de proposer une nouvelle disposition de la salle et un câblage réseau.",
+            "work_done": "- Un devis (format tableur)\n- Une documentation technique\n- Une lettre d'accompagnement",
+            "review": "Pour cette mission, j'ai réalisé un plan de la salle avec Microsoft Visio. Il comprend l'emplacement de toutes les prises réseau, le mobilier et le passage des câbles. Ce travail s'est conclu par un devis détaillant le coût des matériaux : le nombre de mètres de câble, les prises achetées, etc. Les achats devaient se faire uniquement sur le site d'Abix.\n\nCe travail a été très enrichissant, car j'ai découvert tous les paramètres à prendre en compte pour la mise en réseau d'une salle.",
+            "competencies": [
+                "Gérer le patrimoine informatique",
+                "Répondre aux incidents et aux demandes d'assistance et d'évolution"
+            ],
+            "technologies": ["Visio"]
+        },
+        {
+            "slug": "reseau-poste-a-poste",
+            "context": "training",
+            "category": "Semestre 1",
+            "experience": null,
+            "title": "Mise en place d'un réseau poste à poste",
+            "start": "2022-12-08",
+            "end": "2023-01-29",
+            "context_text": "Dans cette mission, nous jouions le rôle d'un technicien qui devait préparer une intervention chez un client pour mettre en place un réseau poste à poste.",
+            "objectives": "Nous devions créer des utilisateurs et des groupes, leur affecter des permissions pour accéder à des dossiers spécifiques, et mettre en place des dossiers partagés.",
+            "work_done": "- Un schéma du réseau\n- Un tutoriel de mise en place d'un réseau poste à poste",
+            "review": "C'était un travail intéressant, qui consistait à créer manuellement des utilisateurs et des groupes et à leur attribuer des permissions NTFS sous Windows 10.\n\nCette mission a été enrichissante, car j'ai pu développer mes connaissances sur la sécurité des utilisateurs sous Windows 10.",
+            "competencies": [
+                "Gérer le patrimoine informatique",
+                "Mettre à disposition des utilisateurs un service informatique"
+            ],
+            "technologies": ["Windows 10", "NTFS"]
+        },
+        {
+            "slug": "yumi-cle-multiboot",
+            "context": "training",
+            "category": "Semestre 2",
+            "experience": null,
+            "title": "Yumi : clé multiboot et gestionnaires de mots de passe",
+            "start": "2023-01-25",
+            "end": "2023-03-08",
+            "context_text": "Tester et proposer des produits du marché répondant au besoin de clients qui veulent se lancer dans le clonage et la sécurité.",
+            "objectives": "Cette mission a été effectuée en binôme, sur deux axes. Le premier était de rechercher et de comparer plusieurs gestionnaires de mots de passe, puis d'en proposer un selon nos critères. Le second était de créer une clé bootable avec le logiciel Yumi, à partir de fichiers ISO mis à notre disposition. Ce travail s'est conclu par un oral sur le comparatif des gestionnaires de mots de passe et par une démonstration du logiciel retenu.",
+            "work_done": "- Un logiciel de test de mémoire vive\n- Une distribution live Debian\n- Une proposition d'installation de Windows 11\n- Un logiciel de partitionnement de disque dur\n- Un logiciel de clonage",
+            "review": "Nous avons rédigé un tutoriel sur l'utilisation du logiciel de clonage, du test de mémoire vive et d'un antivirus live. De nombreux problèmes sont survenus pendant les tests du logiciel de clonage, ce qui a retardé notre travail.\n\nCe travail a été très enrichissant : grâce à ces problèmes, j'ai découvert plus en détail le fonctionnement des logiciels utilisés, et ce sont des erreurs que je ne referai plus.",
+            "competencies": [
+                "Mettre à disposition des utilisateurs un service informatique"
+            ],
+            "technologies": ["Yumi", "Debian", "Windows 11", "Clonezilla"]
+        },
+        {
+            "slug": "refonte-reseau-broker-info",
+            "context": "training",
+            "category": "Semestre 2",
+            "experience": null,
+            "title": "Refonte réseau commutation-routage (Broker'Info)",
+            "start": "2023-03-15",
+            "end": "2023-04-05",
+            "context_text": "Dans cette mission en binôme, nous étions des techniciens faisant partie, fictivement, d'IT Partner, et nous devions répondre aux besoins du client Broker'Info.",
+            "objectives": "Cette mission comportait deux objectifs. Le premier était de répondre aux besoins du nouveau parc informatique de Broker'Info avec le logiciel Packet Tracer. Ensuite, nous avons reproduit sur une plateforme réelle tous les changements faits dans la configuration Packet Tracer.\n\nLa configuration devait convenir à un routeur Cisco 1841, avec un niveau de sécurité basique, et à deux commutateurs Catalyst 2950, afin de mettre en place cinq sous-réseaux.",
+            "work_done": "- Un fichier Packet Tracer\n- Les fichiers de configuration, via TFTP\n- Un tutoriel d'utilisation de TFTP\n- Un tutoriel d'utilisation de VTP\n- Un planning prévisionnel",
+            "review": "Cette mission m'a permis de consolider mes connaissances (adressage IP, sous-réseaux, etc.) vues tout au long de l'année, et de découvrir comment configurer un serveur TFTP, utiliser le protocole VTP et paramétrer un routeur pour qu'il fasse du NAT.\n\nCette mission a été une bonne expérience pratique des équipements réseau, pour un parc informatique comportant plusieurs domaines.",
+            "competencies": [
+                "Gérer le patrimoine informatique",
+                "Répondre aux incidents et aux demandes d'assistance et d'évolution",
+                "Travailler en mode projet",
+                "Mettre à disposition des utilisateurs un service informatique"
+            ],
+            "technologies": [
+                "Packet Tracer",
+                "Cisco 1841",
+                "Catalyst 2950",
+                "TFTP",
+                "VTP",
+                "NAT"
+            ]
+        },
+        {
+            "slug": "presence-en-ligne-amap",
+            "context": "training",
+            "category": "Semestre 2",
+            "experience": null,
+            "title": "Développer la présence en ligne de l'organisation",
+            "start": "2023-03-30",
+            "end": "2023-05-09",
+            "context_text": "Dans cette mission, nous incarnions un technicien chargé de modifier le site de l'entreprise des AMAP, avec des outils comme Django CMS.",
+            "objectives": "Notre objectif était de modifier le site des AMAP afin de corriger les erreurs présentes et d'ajouter du contenu. Nous avons utilisé une machine virtuelle faisant office de serveur ; l'outil qui a permis la mise à jour du site est Django CMS.",
+            "work_done": "- Mise à jour du site des AMAP",
+            "review": "Cette mission a été enrichissante, car elle m'a permis de découvrir des outils comme Django CMS, qui permet de modifier un site web très facilement, sans forcément passer par des lignes de code.",
+            "competencies": [
+                "Développer la présence en ligne de l'organisation"
+            ],
+            "technologies": ["Django CMS", "VirtualBox"]
+        },
+        {
+            "slug": "glpi-pole-universitaire-vichy",
+            "context": "internship",
+            "category": null,
+            "experience": "pole-universitaire-de-vichy",
+            "title": "Déploiement de GLPI",
+            "start": "2023-05-25",
+            "end": "2023-06-23",
+            "context_text": null,
+            "objectives": "Créer et déployer la solution GLPI avec toutes ses fonctionnalités, afin d'avoir un inventaire de tous les équipements réseau, du matériel informatique et des imprimantes.",
+            "work_done": "- Installation d'un serveur web local (WampServer)\n- Configuration des plugins et des fonctionnalités\n- Déploiement de la solution GLPI sur leur serveur\n- Déploiement par GPO d'un script d'installation des agents GLPI\n- Tutoriel d'installation et d'utilisation (format Markdown)",
+            "review": "Travailler sur cette solution m'a permis de découvrir un outil de tickets et d'inventaire très complet et utile, malgré quelques défauts, comme le manque de documentation sur certaines fonctionnalités.",
+            "competencies": [
+                "Répondre aux incidents et aux demandes d'assistance et d'évolution",
+                "Mettre à disposition des utilisateurs un service informatique"
+            ],
+            "technologies": ["GLPI", "WampServer", "GPO"]
+        },
+        {
+            "slug": "travail-collaboratif-nextcloud",
+            "context": "training",
+            "category": "Semestre 3",
+            "experience": null,
+            "title": "Travail collaboratif avec Nextcloud",
+            "start": "2023-09-05",
+            "end": "2023-10-03",
+            "context_text": "Recherche de solutions répondant au cahier des charges, comparatif des solutions et note de choix, mise en place de la solution Nextcloud, rédaction d'un tutoriel d'installation du serveur, d'un tutoriel de paramétrage des utilisateurs à partir de LDAP et de tutoriels d'utilisation.",
+            "objectives": "Notre objectif, en tant qu'entreprise fictive HSH Bordeaux, était de rechercher des solutions permettant d'héberger un outil de collaboration accessible à tous, puis d'en faire un comparatif et une note de choix. Il s'agissait ensuite de mettre en place la solution Nextcloud, hébergée sur un serveur Fedora, et de rédiger un tutoriel d'installation du serveur, un tutoriel de paramétrage des utilisateurs à partir de LDAP et un tutoriel d'utilisation.",
+            "work_done": "- Installation du serveur Fedora\n- Mise en place de la solution Nextcloud\n- Tutoriel d'installation\n- Tutoriel d'utilisation",
+            "review": "Ces recherches m'ont permis de découvrir un outil gratuit et pratique pour centraliser le travail des employés.",
+            "competencies": [
+                "Gérer le patrimoine informatique",
+                "Mettre à disposition des utilisateurs un service informatique",
+                "Organiser son développement professionnel"
+            ],
+            "technologies": ["Nextcloud", "Fedora", "LDAP"]
+        },
+        {
+            "slug": "administration-windows",
+            "context": "training",
+            "category": "Semestre 3",
+            "experience": null,
+            "title": "Administration Windows",
+            "start": "2023-09-08",
+            "end": "2023-10-02",
+            "context_text": "Mise en place des services d'authentification de domaine, de gestion de fichiers et d'un service DHCP redondant (2 serveurs AD, DNS, DHCP et DFS), avec des tests sur deux clients Windows 10.",
+            "objectives": "L'objectif, en tant qu'entreprise fictive HSH Bordeaux, était de mettre en place les services d'authentification de domaine, de gestion de fichiers et un service DHCP redondant, avec 2 serveurs AD, DNS, DHCP et DFS, et 2 postes Windows 10 pour les tests.",
+            "work_done": "- Installation de 2 serveurs Windows Server 2022\n- Mise en place des services DHCP, DNS, AD et DFS\n- Tutoriel d'installation",
+            "review": "Cette mission m'a permis de découvrir comment mettre en place une redondance des services entre 2 serveurs.",
+            "competencies": [
+                "Gérer le patrimoine informatique",
+                "Mettre à disposition des utilisateurs un service informatique",
+                "Organiser son développement professionnel"
+            ],
+            "technologies": [
+                "Windows Server 2022",
+                "Active Directory",
+                "DNS",
+                "DHCP",
+                "DFS"
+            ]
+        },
+        {
+            "slug": "telephonie-asterisk",
+            "context": "training",
+            "category": "Semestre 3",
+            "experience": null,
+            "title": "Téléphonie Asterisk",
+            "start": "2023-10-10",
+            "end": "2023-12-01",
+            "context_text": "Mise en place du service Asterisk sur un serveur Linux Fedora 38 (fichiers pjsip.conf et extensions.conf), installation et configuration des services DHCP et TFTP, installation et paramétrage de 3CXPhone sur les postes Windows 10, paramétrage des lignes des téléphones IP Cisco, puis mise en place de la messagerie (Postfix et Dovecot).",
+            "objectives": "Notre objectif était de mettre en place le service Asterisk sur un serveur Linux Fedora 38, d'installer et de configurer les services DHCP et TFTP, de paramétrer les lignes des téléphones IP Cisco et de mettre en place une messagerie téléphonique.",
+            "work_done": "- Installation d'un serveur Fedora\n- Installation des services Asterisk, Postfix et Dovecot",
+            "review": "Cette mission n'a pas été facile : nous avons rencontré divers problèmes qui nous ont pris du temps à régler. Elle a aussi été intéressante sur certains points, comme le paramétrage des services sur le serveur Fedora.",
+            "competencies": [
+                "Organiser son développement professionnel",
+                "Mettre à disposition des utilisateurs un service informatique"
+            ],
+            "technologies": [
+                "Asterisk",
+                "Fedora 38",
+                "DHCP",
+                "TFTP",
+                "Postfix",
+                "Dovecot",
+                "3CXPhone",
+                "Cisco"
+            ]
+        },
+        {
+            "slug": "glpi-ocs-inventory",
+            "context": "training",
+            "category": "Semestre 3",
+            "experience": null,
+            "title": "GLPI et OCS Inventory",
+            "start": "2023-10-12",
+            "end": "2023-12-21",
+            "context_text": "Installation et configuration d'OCS et de GLPI sur un serveur Linux Fedora 38, installation des agents sur des postes Linux et Windows, tests d'utilisation et gestion du ticketing.",
+            "objectives": "Nous devions déployer les solutions GLPI et OCS Inventory, installées sur un serveur Fedora, pour référencer nos machines virtuelles présentes sur le même VLAN.",
+            "work_done": "- Installation du serveur Fedora\n- Installation de GLPI et d'OCS sur le serveur\n- Configuration des solutions installées",
+            "review": "Travailler sur une solution d'inventaire n'était pas nouveau pour moi. Ce qui a changé, c'est que j'ai pu voir comment l'installer sur un serveur Fedora sans interface graphique.",
+            "competencies": [
+                "Répondre aux incidents et aux demandes d'assistance et d'évolution",
+                "Mettre à disposition des utilisateurs un service informatique",
+                "Gérer le patrimoine informatique"
+            ],
+            "technologies": ["GLPI", "OCS Inventory", "Fedora"]
+        },
+        {
+            "slug": "glpi-mairie-commentry",
+            "context": "apprenticeship",
+            "category": null,
+            "experience": "mairie-de-commentry",
+            "title": "GLPI : inventaire et réservations",
+            "start": "2023-10-23",
+            "end": "2023-10-27",
+            "context_text": "La mission avait pour but de mettre en place une solution d'inventaire et de tickets.",
+            "objectives": "Créer et déployer la solution GLPI, avec un déploiement de l'agent GLPI par GPO, afin de référencer les équipements de l'infrastructure et de pouvoir faire des réservations.",
+            "work_done": "- Déploiement de la solution GLPI sur les serveurs\n- Déploiement par GPO d'un script d'installation des agents GLPI\n- Configuration de certaines fonctionnalités",
+            "review": "Travailler sur cette solution n'était pas une nouveauté, mais découvrir la fonctionnalité de réservation de matériel a été intéressant, car elle est assez complète : dates, personnes et équipements concernés.",
+            "competencies": [
+                "Répondre aux incidents et aux demandes d'assistance et d'évolution",
+                "Mettre à disposition des utilisateurs un service informatique",
+                "Gérer le patrimoine informatique"
+            ],
+            "technologies": ["GLPI", "GPO"]
+        },
+        {
+            "slug": "interventions-mairie-commentry",
+            "context": "apprenticeship",
+            "category": null,
+            "experience": "mairie-de-commentry",
+            "title": "Interventions",
+            "start": null,
+            "end": null,
+            "context_text": "Cette catégorie regroupe les interventions que j'ai réalisées pendant la première période d'apprentissage.",
+            "objectives": null,
+            "work_done": "- Déplacement dans une école primaire pour changer un switch\n- Déplacement à l'Agora, salle de spectacle de Commentry, pour régler un problème de messagerie Outlook\n- Déplacement au CTM (centre technique municipal) pour ajouter des lecteurs réseau sur certains postes\n- Vérification du bon fonctionnement des serveurs et des services après un contrôle de sécurité qui a nécessité des coupures électriques\n- Préparation de nouveaux postes\n- Reconfiguration des partages SMB des copieurs après le changement de serveurs de la médiathèque",
+            "review": "Ces interventions m'ont permis d'avoir des échanges avec des structures de la commune.",
+            "competencies": [
+                "Répondre aux incidents et aux demandes d'assistance et d'évolution"
+            ],
+            "technologies": ["Outlook", "SMB"]
+        },
+        {
+            "slug": "redondance-infrastructure",
+            "context": "training",
+            "category": "Semestre 3",
+            "experience": null,
+            "title": "Redondance d'infrastructure",
+            "start": "2023-11-14",
+            "end": "2023-11-20",
+            "context_text": "Mise en place et configuration, sous Packet Tracer, du Spanning-Tree et de l'EtherChannel, puis de HSRP.",
+            "objectives": "Sous Cisco Packet Tracer, nous avons dû mettre en place et configurer le Spanning-Tree et l'EtherChannel, puis mettre en place et configurer HSRP.",
+            "work_done": "- Fichier Packet Tracer du Spanning-Tree et de l'EtherChannel",
+            "review": "Ces TP m'ont permis de découvrir le protocole EtherChannel et les complexités qu'il entraîne.",
+            "competencies": [
+                "Gérer le patrimoine informatique",
+                "Mettre à disposition des utilisateurs un service informatique"
+            ],
+            "technologies": ["Packet Tracer", "STP", "EtherChannel", "HSRP"]
+        },
+        {
+            "slug": "supervision-nagios",
+            "context": "training",
+            "category": "Semestre 3",
+            "experience": null,
+            "title": "Supervision Nagios",
+            "start": "2023-11-21",
+            "end": "2023-11-28",
+            "context_text": "Supervision de services et de matériel.",
+            "objectives": "L'objectif de cette mission était d'installer et de configurer Nagios sur un serveur Linux Fedora 38, puis d'installer des agents SNMP sur des postes Linux et Windows pour superviser les services, le matériel et nos serveurs. Venaient ensuite la supervision d'un commutateur et d'un routeur Cisco, et l'ajout du module nagiosgraph.",
+            "work_done": "- Installation de Nagios sur un serveur Fedora 38\n- Installation des agents sur les postes et supervision des services et du matériel\n- Graphiques de nos équipements et des services associés",
+            "review": "Cette mission m'a permis de me faire une idée des solutions de supervision et de leur fonctionnement, et de gérer toute l'infrastructure et son bon fonctionnement.",
+            "competencies": [
+                "Gérer le patrimoine informatique",
+                "Mettre à disposition des utilisateurs un service informatique"
+            ],
+            "technologies": ["Nagios", "nagiosgraph", "SNMP", "Fedora 38"]
+        },
+        {
+            "slug": "omnispace-mairie-commentry",
+            "context": "apprenticeship",
+            "category": null,
+            "experience": "mairie-de-commentry",
+            "title": "Omnispace : extranet pour les agents",
+            "start": "2024-01-02",
+            "end": "2024-02-08",
+            "context_text": "Mettre un extranet à la disposition des utilisateurs, pour faciliter ensuite le travail des employés.",
+            "objectives": "L'objectif de cette mission était de mettre à disposition des utilisateurs un extranet dans lequel ils pourraient accéder à leurs fichiers et aux agendas communs pour diverses réservations (vidéoprojecteur, caméras pour des visioconférences, etc.).",
+            "work_done": "- Espace Omnispace de Commentry",
+            "review": "Grâce à cette mission, j'ai pu participer à la conception d'un projet, du paramétrage de l'espace jusqu'à la rédaction des guides utilisateurs pour en faciliter l'utilisation. Agora Project n'étant pas hébergé sur place mais dans le cloud, le projet passait par les prestataires.",
+            "competencies": [
+                "Gérer le patrimoine informatique",
+                "Mettre à disposition des utilisateurs un service informatique"
+            ],
+            "technologies": ["Agora Project"]
+        },
+        {
+            "slug": "plateforme-virtualisation",
+            "context": "training",
+            "category": "Semestre 4",
+            "experience": null,
+            "title": "Plateforme de virtualisation",
+            "start": null,
+            "end": null,
+            "context_text": "Recherches sur les technologies de virtualisation. Installation et paramétrage d'une plateforme avec deux serveurs ESXi, un serveur de stockage TrueNAS, un serveur vCenter et un serveur LDAP. Rédaction de comptes rendus, de tutoriels d'installation (TrueNAS, ESXi, appliance VCSA) et de procédures d'intégration (ESXi dans la gestion VCSA, annuaire LDAP au niveau du VCSA).",
+            "objectives": null,
+            "work_done": null,
+            "review": null,
+            "competencies": [],
+            "technologies": ["VMware ESXi", "TrueNAS", "vCenter", "LDAP"]
+        },
+        {
+            "slug": "haproxy",
+            "context": "training",
+            "category": "Semestre 4",
+            "experience": null,
+            "title": "HAProxy",
+            "start": null,
+            "end": null,
+            "context_text": "Installation et configuration de deux serveurs LAMP sous Linux Fedora 38, création de quelques pages web, dont une avec un accès sécurisé à la base de données et l'affichage du résultat d'une requête. Installation et tests de différentes configurations de HAProxy.",
+            "objectives": null,
+            "work_done": null,
+            "review": null,
+            "competencies": [],
+            "technologies": ["HAProxy", "LAMP", "Fedora 38"]
+        }
+    ],
+    "pages": [
+        {
+            "slug": "bts-sio",
+            "title": "Le BTS SIO",
+            "section": "portfolio",
+            "body": "## Qu'est-ce que le BTS SIO ?\n\nLe BTS SIO (Services informatiques aux organisations) apporte des compétences dans le support et la mise à disposition de services informatiques, ainsi qu'en cybersécurité. À la fin du premier semestre, il propose deux options, qui délivrent chacune une compétence supplémentaire : l'administration des systèmes et des réseaux (SISR) ou la conception et le développement d'applications (SLAM).\n\n## Option A : SISR\n\n**Solutions d'infrastructure, systèmes et réseaux.** Cette option forme des professionnels des réseaux et des équipements informatiques (installation, maintenance, sécurité). À la sortie d'un BTS SIO SISR, on est capable de gérer et d'administrer le réseau d'une société, et d'assurer sa sécurité et sa maintenance.\n\nMétiers accessibles :\n\n- administrateur systèmes et réseaux ;\n- informaticien support et déploiement ;\n- pilote d'exploitation ;\n- support systèmes et réseaux ;\n- technicien d'infrastructure ;\n- technicien de production ;\n- technicien micro et réseaux.\n\nLes étudiants bénéficient de partenariats avec Cisco, CyberEdu, Microsoft, Stormshield, Visual Paradigm et VMware.\n\nAu lycée Albert Londres, les étudiants de l'option SISR peuvent effectuer un apprentissage, soit à partir du deuxième semestre de la première année, soit en deuxième année à partir du mois de septembre. Les salles A-212 et A-214 leur sont réservées.\n\n## Option B : SLAM\n\n**Solutions logicielles et applications métiers.** Cette option forme des spécialistes des logiciels : rédaction d'un cahier des charges, formulation des besoins et des spécifications, développement, intégration au sein de l'entreprise.\n\nMétiers accessibles :\n\n- développeur d'applications informatiques ;\n- développeur informatique ;\n- analyste d'applications ou d'études ;\n- analyste programmeur ;\n- chargé d'études informatiques ;\n- informaticien d'études ;\n- programmeur analyste ;\n- programmeur d'applications ;\n- responsable des services applicatifs ;\n- technicien d'études informatiques.\n\nAu lycée Albert Londres, les salles A-207 et A-210 sont réservées aux étudiants de l'option SLAM.\n"
+        }
+    ]
+}
