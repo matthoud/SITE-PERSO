@@ -6,6 +6,7 @@ use App\Http\Controllers\FileController;
 use App\Http\Controllers\Portfolio\PortfolioController;
 use App\Http\Controllers\Projects\ProjectController;
 use App\Http\Controllers\Public\HomeController;
+use App\Http\Controllers\Public\SeoController;
 use App\Http\Controllers\Services\ServiceController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,6 +15,8 @@ use Illuminate\Support\Facades\Route;
 | s'ajoute ici au fil de la phase 4 ; le menu suit automatiquement.
 */
 Route::get('/', HomeController::class)->name('home');
+Route::get('robots.txt', [SeoController::class, 'robots'])->name('robots');
+Route::get('sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 
 // Fichiers privés : droits vérifiés par le contrôleur (404 si refusé).
 Route::get('fichiers/{media}/{name?}', FileController::class)->whereNumber('media')->name('files.show');

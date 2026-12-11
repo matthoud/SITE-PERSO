@@ -1,9 +1,0 @@
-User-agent: *
-Disallow: /dashboard
-Disallow: /espace
-Disallow: /admin
-Disallow: /settings
-Disallow: /login
-Disallow: /forgot-password
-Disallow: /reset-password
-Disallow: /two-factor-challenge

@@ -8,6 +8,14 @@ return [
 
     'owner' => env('PORTAL_OWNER', 'Mattéo Houdin'),
 
+    /*
+    | Référencement : hors production, robots.txt interdit tout le site
+    | (évite l'indexation d'un site de test). PORTAL_INDEXABLE force le choix.
+    */
+    'seo' => [
+        'indexable' => (bool) env('PORTAL_INDEXABLE', env('APP_ENV') === 'production'),
+    ],
+
     'description' => env(
         'PORTAL_DESCRIPTION',
         'Projets, documentations techniques, bot Discord et services hébergés sur mon infrastructure.',

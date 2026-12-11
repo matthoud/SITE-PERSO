@@ -53,8 +53,29 @@
             <meta property="og:type" content="website">
             <meta property="og:locale" content="fr_FR">
             <meta property="og:site_name" content="{{ $siteName }}">
+            <meta property="og:url" content="{{ url()->current() }}">
+            <meta name="twitter:card" content="summary">
         </x-inertia::head>
         <link rel="canonical" href="{{ url()->current() }}">
+        @if (request()->routeIs('home'))
+            {{-- Données structurées : uniquement des informations saisies dans les paramètres. --}}
+            @php
+                $links = $site->links();
+                $jsonLd = [
+                    '@context' => 'https://schema.org',
+                    '@graph' => [
+                        ['@type' => 'WebSite', 'name' => $siteName, 'url' => url('/'), 'inLanguage' => 'fr-FR'],
+                        array_filter([
+                            '@type' => 'Person',
+                            'name' => $site->get('owner'),
+                            'url' => url('/'),
+                            'sameAs' => array_values(array_filter([$links['github'] ?? null, $links['linkedin'] ?? null])) ?: null,
+                        ]),
+                    ],
+                ];
+            @endphp
+            <script type="application/ld+json">{!! json_encode($jsonLd, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) !!}</script>
+        @endif
     </head>
     <body class="font-sans antialiased">
         <x-inertia::app />
