@@ -21,6 +21,7 @@ type Props = {
         state: LiveState;
         version: string | null;
         last_heartbeat_at: string | null;
+        link_configured: boolean;
     };
     counts: {
         modules: number;
@@ -156,8 +157,9 @@ export default function AdminBotProfile({ profile, status, counts }: Props) {
                                 </p>
                             ) : (
                                 <p className="m-0 text-muted-foreground">
-                                    L’état arrivera par le module « portal » du
-                                    bot (phase 6), qui envoie un signal signé.
+                                    {status.link_configured
+                                        ? 'Liaison prête côté portail : aucun signal reçu pour l’instant. Vérifie PORTAL_URL et PORTAL_SECRET dans le .env du bot.'
+                                        : 'Liaison non configurée : renseigne PORTAL_BOT_SECRET ici et PORTAL_URL / PORTAL_SECRET dans le .env du bot.'}{' '}
                                     Le portail ne lit jamais la base du bot.
                                 </p>
                             )}

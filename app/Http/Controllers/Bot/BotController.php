@@ -15,7 +15,7 @@ use Inertia\Response;
 
 /**
  * Rubrique publique du bot Discord. Le portail ne lit jamais la base du bot :
- * l'état vient du heartbeat signé (phase 6), le reste est saisi dans le portail
+ * l'état vient du signal signé du bot (routes/integrations.php), le reste est saisi dans le portail
  * ou repris du dépôt du bot (BotImportSeeder).
  */
 class BotController extends Controller

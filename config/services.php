@@ -34,6 +34,12 @@ return [
         'token' => env('GITHUB_TOKEN'),
     ],
 
+    // Secret partagé avec le bot Discord (PORTAL_SECRET côté bot), 32 caractères
+    // minimum. Vide : les points d'entrée /api/integrations/discord/* répondent 404.
+    'discord_bot' => [
+        'secret' => env('PORTAL_BOT_SECRET'),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

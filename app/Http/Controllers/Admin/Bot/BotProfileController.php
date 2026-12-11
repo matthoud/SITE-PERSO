@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin\Bot;
 
 use App\Http\Controllers\Controller;
+use App\Http\Middleware\VerifyBotSignature;
 use App\Models\BotCommand;
 use App\Models\BotFeature;
 use App\Models\BotProfile;
@@ -15,8 +16,8 @@ use Inertia\Response;
 
 /**
  * Présentation du bot sur le portail. Rien ici n'agit sur le bot lui-même :
- * le portail ne fait que décrire le bot, et son état arrivera par le
- * heartbeat signé de la phase 6.
+ * le portail ne fait que décrire le bot ; son état arrive par le signal
+ * signé du bot (Api\Integrations\DiscordHeartbeatController).
  */
 class BotProfileController extends Controller
 {
@@ -36,6 +37,8 @@ class BotProfileController extends Controller
                 'state' => $status?->state() ?? 'unknown',
                 'version' => $status?->version,
                 'last_heartbeat_at' => $status?->last_heartbeat_at?->toIso8601String(),
+                // Seulement « configuré ou non » : le secret n'est jamais envoyé.
+                'link_configured' => strlen((string) config('services.discord_bot.secret')) >= VerifyBotSignature::MIN_SECRET_LENGTH,
             ],
             'counts' => [
                 'modules' => BotFeature::query()->where('is_upcoming', false)->count(),
