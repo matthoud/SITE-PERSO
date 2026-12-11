@@ -13,6 +13,31 @@ jobs:
   ci:
     runs-on: ubuntu-latest
 
+    # Base MariaDB jetable, le temps du job : « portail » (migrations de
+    # composer setup) et « portail_test » (tests, voir phpunit.xml).
+    services:
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: portail
+          MARIADB_USER: portail
+          MARIADB_PASSWORD: portail
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+
+    # Les variables réelles priment sur le .env copié depuis .env.example.
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_USERNAME: portail
+      DB_PASSWORD: portail
+
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -25,11 +50,19 @@ jobs:
           php-version: '8.3'
           tools: composer:v2
           coverage: none
+          extensions: gd, intl, pdo_mysql, fileinfo
+          ini-values: memory_limit=1G
 
       - name: Setup Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '22'
+
+      - name: Create test database
+        run: >-
+          docker exec ${{ job.services.mariadb.id }}
+          mariadb -uroot -proot
+          -e "CREATE DATABASE IF NOT EXISTS portail_test; GRANT ALL PRIVILEGES ON portail_test.* TO 'portail'@'%';"
 
       - name: Setup Application
         run: composer setup
